@@ -2,13 +2,13 @@
 # Only the owner can change them; publishing applies them to every visitor.
 navigation_density: relaxed
 site_font: system
-loading_copy: loading
-season_effect: sakura
-wind_strength: 150
+loading_copy: loading-zh
+season_effect: "off"
+wind_strength: 100
 # 切走标签页后多少毫秒把标题改成「在等你回来」（0 为立即）。
-away_title_delay: 500
+away_title_delay: 3000
 # 首页的模型训练进度卡片是否显示。
-training_card_visible: true
+training_card_visible: false
 # 发布时区：文章日期按它显示，新建文章按它记时间。可选值见 _data/publish_timezones.yml。
 # 改它会重新生成页面，所以走「保存并发布」。
 publish_timezone: Asia/Shanghai

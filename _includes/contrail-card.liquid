@@ -1,41 +1,42 @@
 {% comment %}
-  首页的 AI 编程用量摘要，照搬 Contrail 详情页（Functionhx/contrail 的 dashboard）左栏的
-  StatsPanel 与 ActivityHeatmap 样式，只显示 token 数量，不显示花费。
-  数据来自 Contrail 发布的静态 JSON，只在卡片接近视口时才加载；读不到数据时保留占位符和详情链接。
+  首页的 AI 编程与日常工程用量摘要，数据来自 Contrail 发布的静态 JSON，
+  只在卡片接近视口时才加载；读不到数据时保留占位符和详情链接。
 {% endcomment %}
 {% assign contrail_url = 'https://functionhx.github.io/contrail/' %}
 <section class="function-usage" aria-labelledby="usage-heading" data-contrail-card data-contrail-base="{{ contrail_url }}">
-  <h2 id="usage-heading" class="sr-only">AI 编程用量</h2>
+  <div class="function-usage-heading">
+    <h2 id="usage-heading">日常工程活跃度</h2>
+    <a href="{{ contrail_url }}">Contrail 统计详情 <span aria-hidden="true">↗</span></a>
+  </div>
   <div class="usage-grid">
     <div class="usage-card usage-stats">
-      <!-- 数字排版取自 Contrail UsageOverview 的 TOTAL TOKENS 区：小号大写标签 + 大号粗体数字。 -->
       <div class="usage-figure usage-figure--hero">
-        <span class="usage-figure-label">Total tokens</span>
+        <span class="usage-figure-label">累计 Token</span>
         <span class="usage-figure-value" data-contrail-field="total">—</span>
       </div>
       <div class="usage-figure">
-        <span class="usage-figure-label">Last 30 days</span>
+        <span class="usage-figure-label">近 30 天</span>
         <span class="usage-figure-value" data-contrail-field="last-30d">—</span>
       </div>
       <div class="usage-footer">
-        <span>Started <span class="usage-footer-value" data-contrail-field="started">—</span></span>
+        <span>统计自 <span class="usage-footer-value" data-contrail-field="started">—</span></span>
         <a href="{{ contrail_url }}">查看详情 <span aria-hidden="true">↗</span></a>
       </div>
     </div>
     <div class="usage-card usage-heatmap">
       <div class="usage-heatmap-header">
-        <h3>Activity Heatmap</h3>
-        <span>UTC+08:00</span>
+        <h3>过去 52 周活跃记录</h3>
+        <span>北京时间 UTC+8</span>
       </div>
       <div class="usage-heatmap-scroll" data-contrail-heatmap>
         <div class="usage-heatmap-body" data-contrail-grid aria-hidden="true"></div>
       </div>
       <div class="usage-legend" aria-hidden="true">
-        <span>Less</span>
+        <span>少</span>
         <span class="usage-legend-cells"
           ><i data-level="0"></i><i data-level="1"></i><i data-level="2"></i><i data-level="3"></i><i data-level="4"></i
         ></span>
-        <span>More</span>
+        <span>多</span>
       </div>
       <p class="usage-status" data-contrail-field="status" role="status"></p>
     </div>

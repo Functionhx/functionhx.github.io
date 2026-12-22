@@ -186,7 +186,6 @@ html[data-turbo="on"] #light-toggle[data-turbo-trigger] {
 }
 
 html[data-turbo="on"] #light-toggle[data-turbo-trigger]::after {
-  animation: turbo-breathe 2.6s ease-in-out infinite;
   background: var(--turbo-warm);
   border-radius: 50%;
   box-shadow: 0 0 0 2px var(--global-bg-color);

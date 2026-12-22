@@ -75,7 +75,7 @@ html[data-function-scrolled="true"]:has(.post--article) .function-page #navbar {
   padding-inline: 0;
   position: absolute;
   transition: none;
-  width: min(1060px, calc(100% - 96px));
+  width: 100%;
 }
 
 .post--article,

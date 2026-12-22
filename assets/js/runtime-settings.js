@@ -153,9 +153,14 @@
     store,
   });
 
-  const cached = readCache();
-  if (cached) apply(cached.settings);
-  const start = () => refresh();
-  if (document.readyState === "complete") window.setTimeout(start, 400);
-  else window.addEventListener("load", () => window.setTimeout(start, 400), { once: true });
+  const isLocalPreview =
+    (window.location.hostname === "localhost" || window.location.port === "4000") &&
+    new URLSearchParams(window.location.search).get("runtime-settings") !== "on";
+  if (!isLocalPreview) {
+    const cached = readCache();
+    if (cached) apply(cached.settings);
+    const start = () => refresh();
+    if (document.readyState === "complete") window.setTimeout(start, 400);
+    else window.addEventListener("load", () => window.setTimeout(start, 400), { once: true });
+  }
 })();

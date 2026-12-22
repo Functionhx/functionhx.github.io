@@ -106,6 +106,10 @@ html.js[data-page-loading="true"] .site-page-loader {
 }
 
 .site-page-loader__text::before {
+  content: "正在载入...";
+}
+
+html[data-loading-copy="thinking"] .site-page-loader__text::before {
   content: "Thinking...";
 }
 

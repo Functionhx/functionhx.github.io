@@ -622,8 +622,8 @@ def main() -> int:
             if required_asset not in html:
                 errors.append(f"{route}: missing optimized asset {required_asset}")
         portrait_assets = (
-            "/assets/img/function/portrait-hero-v2-960.webp",
-            "/assets/img/function/portrait-hero-v2-1760.webp",
+            "/assets/img/prof_pic-480.webp",
+            "/assets/img/prof_pic-800.webp",
             "/assets/css/function-home.css",
         )
         for portrait_asset in portrait_assets:

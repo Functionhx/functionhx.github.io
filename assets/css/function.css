@@ -2,25 +2,25 @@
    暖白纸色底、近黑正文、衬线标题；ƒ 的紫色只留给标识、链接和当前位置。 */
 html[lang="zh-CN"] {
   color-scheme: light;
-  --global-bg-color: #faf9f5;
-  --global-text-color: #141413;
-  --global-text-color-light: #5e5d59;
-  --global-theme-color: #6434b2;
-  --global-hover-color: #6434b2;
-  --global-divider-color: #e6e3d9;
-  --global-card-bg-color: #fdfcf9;
-  --global-code-bg-color: #f0eee6;
-  --function-wash: #f0eee6;
-  --function-mark: #d8cdea;
+  --global-bg-color: #f8f8f6;
+  --global-text-color: #161615;
+  --global-text-color-light: #5c5b57;
+  --global-theme-color: #553098;
+  --global-hover-color: #553098;
+  --global-divider-color: #e4e3de;
+  --global-card-bg-color: #ffffff;
+  --global-code-bg-color: #f0efe9;
+  --function-wash: #efeee8;
+  --function-mark: #dcd4ec;
   --function-serif: "Source Serif 4", "Noto Serif SC", "Source Han Serif SC", "Songti SC", STSong, serif;
-  --function-ink: #141413;
-  --function-art-terracotta: #d97757;
-  --function-art-sky: #6a9bcc;
-  --function-art-olive: #7d8c5e;
-  --function-art-lavender: #cbc8dd;
-  --function-art-sand: #d9c4a3;
+  --function-ink: #161615;
+  --function-art-terracotta: #c86d51;
+  --function-art-sky: #5e89b5;
+  --function-art-olive: #6f7f54;
+  --function-art-lavender: #c4c0d8;
+  --function-art-sand: #d2bfa0;
   --site-nav-gap: clamp(14px, 1.7vw, 24px);
-  scroll-padding-top: 116px;
+  scroll-padding-top: 96px;
   scroll-behavior: smooth;
 }
 html[lang="zh-CN"][data-nav-density="compact"] {
@@ -31,43 +31,43 @@ html[lang="zh-CN"][data-nav-density="relaxed"] {
 }
 html[lang="zh-CN"]:not([data-site-font]),
 html[lang="zh-CN"][data-site-font="system"] {
-  --site-font-family: "Helvetica Neue", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --site-font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
 }
 html[lang="zh-CN"][data-theme="dark"] {
   color-scheme: dark;
-  --global-bg-color: #1f1e1d;
-  --global-text-color: #f0efe8;
-  --global-text-color-light: #b9b6ab;
-  --global-theme-color: #c5a2ff;
-  --global-hover-color: #c5a2ff;
-  --global-divider-color: #3a3935;
-  --global-card-bg-color: #262624;
-  --global-code-bg-color: #2b2a27;
-  --function-wash: #2b2a27;
-  --function-mark: #5d4d78;
-  --function-ink: #f0efe8;
+  --global-bg-color: #161615;
+  --global-text-color: #ededeb;
+  --global-text-color-light: #a3a29c;
+  --global-theme-color: #bfa3ff;
+  --global-hover-color: #bfa3ff;
+  --global-divider-color: #2c2c29;
+  --global-card-bg-color: #1e1e1c;
+  --global-code-bg-color: #242421;
+  --function-wash: #252522;
+  --function-mark: #4c3f66;
+  --function-ink: #ededeb;
 }
 @media (prefers-color-scheme: dark) {
   html[lang="zh-CN"]:not([data-theme]) {
     color-scheme: dark;
-    --global-bg-color: #1f1e1d;
-    --global-text-color: #f0efe8;
-    --global-text-color-light: #b9b6ab;
-    --global-theme-color: #c5a2ff;
-    --global-hover-color: #c5a2ff;
-    --global-divider-color: #3a3935;
-    --global-card-bg-color: #262624;
-    --global-code-bg-color: #2b2a27;
-    --function-wash: #2b2a27;
-    --function-mark: #5d4d78;
-    --function-ink: #f0efe8;
+    --global-bg-color: #161615;
+    --global-text-color: #ededeb;
+    --global-text-color-light: #a3a29c;
+    --global-theme-color: #bfa3ff;
+    --global-hover-color: #bfa3ff;
+    --global-divider-color: #2c2c29;
+    --global-card-bg-color: #1e1e1c;
+    --global-code-bg-color: #242421;
+    --function-wash: #252522;
+    --function-mark: #4c3f66;
+    --function-ink: #ededeb;
   }
   html[lang="zh-CN"]:not([data-theme]) .social .contact-icons .fa-github::before {
     color: #f0f6fc !important;
   }
 }
 body.function-page {
-  padding-top: 108px;
+  padding-top: 84px;
   font-family: var(--site-font-family);
   font-size: 16px;
   font-weight: 400;
@@ -88,7 +88,7 @@ body.function-page {
   border-radius: 2px;
 }
 .function-page > .container[role="main"] {
-  width: min(1060px, calc(100% - 96px));
+  width: min(1120px, calc(100% - 64px));
   max-width: none;
   padding: 0;
   margin: 0 auto 64px !important;
@@ -107,35 +107,30 @@ body.function-page {
 }
 .function-page #navbar {
   position: fixed;
-  inset: 19px auto auto 50%;
-  transform: translateX(-50%);
-  width: min(1060px, calc(100% - 96px));
-  min-height: 64px;
+  inset: 0 0 auto 0;
+  transform: none;
+  width: 100%;
+  min-height: 68px;
   padding: 0;
-  border: 1px solid transparent;
+  border: 0;
+  border-bottom: 1px solid transparent;
   border-radius: 0;
   box-shadow: none;
   opacity: 1;
   background: var(--global-bg-color);
   transition:
-    width 480ms cubic-bezier(0.22, 1, 0.36, 1),
-    padding 480ms cubic-bezier(0.22, 1, 0.36, 1),
-    border-radius 480ms cubic-bezier(0.22, 1, 0.36, 1),
-    border-color 480ms ease,
-    box-shadow 480ms ease;
+    border-color 160ms ease,
+    background-color 160ms ease;
 }
 html[data-function-scrolled="true"] .function-page #navbar {
-  width: min(940px, calc(100% - 56px));
-  padding-inline: 24px;
-  border-color: var(--global-divider-color);
-  border-radius: 40px;
-  box-shadow: 0 7px 26px #1d112408;
+  border-bottom-color: var(--global-divider-color);
 }
 .function-page #navbar .navbar-container {
-  width: 100%;
+  width: min(1120px, calc(100% - 64px));
   max-width: none;
+  margin: 0 auto;
   padding: 0;
-  min-height: 62px;
+  min-height: 67px;
 }
 .function-page #navbar .navbar-container-home .navbar-collapse-main {
   max-width: none;
@@ -199,11 +194,9 @@ html[data-function-scrolled="true"] .function-page #navbar {
   padding: 6px;
   margin-top: 8px;
   border: 1px solid var(--global-divider-color);
-  border-radius: 14px;
-  background: var(--global-bg-color);
-  box-shadow:
-    0 12px 36px #17171c12,
-    0 2px 6px #17171c05;
+  border-radius: 10px;
+  background: var(--global-card-bg-color);
+  box-shadow: 0 4px 14px rgb(20 20 19 / 0.07);
   text-align: left;
   transform-origin: top right;
 }
@@ -270,6 +263,7 @@ html[data-function-scrolled="true"] .function-page #navbar {
   display: flex;
   align-items: center;
   gap: 4px;
+  margin-left: 6px;
   padding-left: 14px;
   border-left: 1px solid var(--global-divider-color);
 }
@@ -386,9 +380,10 @@ html[data-function-scrolled="true"] .function-page #navbar {
 }
 .function-page .site-author-menu {
   padding: 6px;
-  border-radius: 14px;
-  background: var(--global-bg-color);
-  box-shadow: 0 12px 36px #17171c12;
+  border-radius: 10px;
+  border: 1px solid var(--global-divider-color);
+  background: var(--global-card-bg-color);
+  box-shadow: 0 4px 14px rgb(20 20 19 / 0.07);
 }
 .function-page .site-author-menu > button,
 .function-page .site-author-menu > a {
@@ -495,14 +490,18 @@ html[data-function-scrolled="true"] .function-page #navbar {
 }
 @media (max-width: 991.98px) {
   .function-page > .container[role="main"] {
-    width: calc(100% - 56px);
+    width: calc(100% - 40px);
   }
   .function-page #navbar,
   html[data-function-scrolled="true"] .function-page #navbar {
+    width: 100%;
+    top: 0;
+    border-radius: 0;
+    padding: 0;
+  }
+  .function-page #navbar .navbar-container {
     width: calc(100% - 40px);
-    top: 8px;
-    border-radius: 18px;
-    padding: 0 18px;
+    min-height: 60px;
   }
   .function-mobile-brand {
     display: inline-flex;
@@ -519,7 +518,7 @@ html[data-function-scrolled="true"] .function-page #navbar {
   .function-page #navbar .navbar-collapse-main {
     width: 100%;
     flex-basis: 100%;
-    max-height: calc(100dvh - 110px);
+    max-height: calc(100dvh - 80px);
     overflow-y: auto;
   }
   .function-page #navbar .navbar-menu-list {
@@ -542,6 +541,7 @@ html[data-function-scrolled="true"] .function-page #navbar {
     padding: 4px 0 0;
     margin: 0;
     min-width: 0;
+    background: transparent;
     box-shadow: none;
     animation: none;
   }
@@ -562,7 +562,8 @@ html[data-function-scrolled="true"] .function-page #navbar {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 4px;
     width: 100%;
-    padding: 12px 0 0;
+    margin-left: 0;
+    padding: 12px 8px 4px;
     border-left: 0;
     border-top: 1px solid var(--global-divider-color);
   }
@@ -579,28 +580,21 @@ html[data-function-scrolled="true"] .function-page #navbar {
   .function-control-tip {
     display: none;
   }
-  /* 停在页面顶部、菜单没打开时，导航栏和正文左右对齐（与桌面一致）；滚动后或打开菜单才变成胶囊。
-     首页、博客页和文章页的正文宽度不同，各自在 function-home.css / blog-feed.css / post.css 里对齐。 */
-  html:not([data-function-scrolled="true"]):not(:has(.post--article))
-    .function-page:not(.function-blog-page, .function-home-page)
-    #navbar:not(:has(.navbar-collapse-main.show)) {
-    width: calc(100% - 56px);
-    padding-inline: 0;
-    border-radius: 0;
+  .function-page #navbar:has(.navbar-collapse-main.show) {
+    border-bottom-color: var(--global-divider-color);
+    box-shadow: 0 6px 18px rgb(20 20 19 / 0.06);
   }
 }
 @media (max-width: 560px) {
   body.function-page {
-    padding-top: 86px;
+    padding-top: 74px;
+  }
+  .function-page > .container[role="main"],
+  .function-page #navbar .navbar-container {
+    width: calc(100% - 40px);
   }
   .function-page > .container[role="main"] {
-    width: calc(100% - 40px);
     margin-bottom: 30px !important;
-  }
-  html:not([data-function-scrolled="true"]):not(:has(.post--article))
-    .function-page:not(.function-blog-page, .function-home-page)
-    #navbar:not(:has(.navbar-collapse-main.show)) {
-    width: calc(100% - 40px);
   }
   .function-page .post-header:not(.post-hero) {
     padding-top: 25px;
@@ -711,24 +705,24 @@ html[data-function-scrolled="true"] .function-page #navbar {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  min-height: 44px;
-  padding: 0 20px;
+  min-height: 42px;
+  padding: 0 18px;
   border: 1px solid var(--function-ink);
-  border-radius: 10px;
+  border-radius: 8px;
   background: var(--function-ink);
   color: var(--global-bg-color) !important;
-  font-size: 15px;
+  font-size: 14.5px;
   font-weight: 500;
   text-decoration: none !important;
   transition:
-    transform 160ms ease,
+    transform 140ms cubic-bezier(0.23, 1, 0.32, 1),
     opacity 160ms ease;
 }
 .function-button:hover {
-  opacity: 0.86;
+  opacity: 0.88;
 }
 .function-button:active {
-  transform: translateY(1px);
+  transform: scale(0.98);
 }
 .function-button--ghost {
   border-color: var(--global-divider-color);

@@ -17,8 +17,8 @@
   const CELL_SIZE = 12;
   const CELL_GAP = 3;
   const LABEL_WIDTH = 26;
-  const DAY_LABELS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
-  const MONTH_LABELS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  const DAY_LABELS = ["日", "一", "二", "三", "四", "五", "六"];
+  const MONTH_LABELS = ["1月", "2月", "3月", "4月", "5月", "6月", "7月", "8月", "9月", "10月", "11月", "12月"];
 
   const field = (name) => card.querySelector(`[data-contrail-field="${name}"]`);
   const setField = (name, value) => {
@@ -192,7 +192,7 @@
   function showTooltip(anchor, cell) {
     if (!tooltip) return;
     const header = element("div", "usage-tooltip-header");
-    const level = element("span", "usage-tooltip-level", `Level ${cell.level}`);
+    const level = element("span", "usage-tooltip-level", `活跃度 L${cell.level}`);
     level.dataset.level = String(cell.level);
     header.append(element("span", "usage-tooltip-day", cell.day), level);
 
@@ -205,7 +205,7 @@
       .sort((a, b) => b[1] - a[1]);
     if (models.length) {
       const list = element("div", "usage-tooltip-models");
-      list.append(element("div", "usage-tooltip-caption", "Model Breakdown"));
+      list.append(element("div", "usage-tooltip-caption", "当日模型分布"));
       for (const [name, value] of models) {
         const percent = Math.round((value / (cell.value || 1)) * 100);
         const row = element("div", "usage-tooltip-model");
