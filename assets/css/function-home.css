@@ -882,3 +882,45 @@ html[data-published-training-card-visible="false"] [data-training-card] {
     transition: none;
   }
 }
+
+.function-featured {
+  padding: 24px 0 36px;
+  border-top: 1px solid var(--global-divider-color);
+}
+.function-works {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+.function-works a {
+  color: var(--global-text-color);
+  text-decoration: none;
+}
+.function-works img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 8px;
+}
+.function-works h3 {
+  display: flex;
+  justify-content: space-between;
+  margin: 16px 0 6px;
+  font: 600 20px/1.35 var(--function-serif);
+}
+.function-works a:is(:hover, :focus-visible) h3 {
+  color: var(--global-theme-color);
+}
+.function-works p {
+  margin: 0;
+  color: var(--global-text-color-light);
+  font-size: 14px;
+  line-height: 1.7;
+}
+@media (max-width: 760px) {
+  .function-works {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+}

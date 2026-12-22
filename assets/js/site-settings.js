@@ -697,7 +697,7 @@
       publicMap[input.dataset.eggPublic] = input.checked;
     });
     return {
-      version: 1,
+      version: 2,
       site_font: selectedFont(),
       loading_copy: selectedLoadingCopy(),
       season_effect: selectedSeason(),

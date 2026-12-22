@@ -12,6 +12,20 @@ directory:
   - title: Spark
     url: /spark/
     note: 随手记与工作日志
+featured:
+  - title: Batch-LIO
+    url: /projects/batch-lio/
+    image: /assets/img/tools/batch-lio-timing.svg
+    alt: quick-shack 数据包每帧平均耗时，Point-LIO 式更新 12.42 毫秒，Batch-LIO 3.51 毫秒
+    note: 将约 1 毫秒内的激光点合并更新，减少机器人定位的计算开销。
+  - title: Magic Notes
+    url: /tools/macapp/magic-notes/
+    image: /assets/img/tools/macos/magic-notes.webp
+    note: 在 Mac 上记笔记、整理草稿，自己决定哪些内容发布到网站。
+  - title: Kaggle Agent
+    url: /tools/kaggle-agent/
+    image: /assets/img/tools/kaggle-agent-arc-agi-cover.webp
+    note: 在一处跟踪 Kaggle 实验的分数、剩余额度和下一步要做的决定。
 updates:
   news-macapps:
     title: 三个 Mac 应用加入工具合集

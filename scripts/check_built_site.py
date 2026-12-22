@@ -558,6 +558,12 @@ def main() -> int:
             expected_active_key = "spark"
         elif route_without_language.startswith("/notes/"):
             expected_active_key = "notes"
+        elif route_without_language.startswith("/projects/"):
+            expected_active_key = "projects"
+        elif route_without_language.startswith("/logs/"):
+            expected_active_key = "logs"
+        if expected_active_key in {"paper-notes", "documents", "spark", "notes", "logs"} and expected_active_key not in expected_nav_keys:
+            expected_active_key = "more"
         expected_active_keys = (
             [expected_active_key] if expected_active_key in expected_nav_keys else []
         )
@@ -761,7 +767,7 @@ def main() -> int:
     if "/assets/js/feishu-documents.js" in documents_zh:
         errors.append("/documents/: Feishu creation code must load only after owner intent")
 
-    feishu_client_path = site.parent / "assets" / "js" / "feishu-documents.js"
+    feishu_client_path = Path(__file__).resolve().parents[1] / "assets" / "js" / "feishu-documents.js"
     feishu_client_text = (
         feishu_client_path.read_text(encoding="utf-8")
         if feishu_client_path.exists()
@@ -792,7 +798,7 @@ def main() -> int:
     if '"functionhx-feishu-document"' in feishu_client_text:
         errors.append("assets/js/feishu-documents.js: creation must not pre-open a document popup")
 
-    feishu_showcase_path = site.parent / "assets" / "js" / "feishu-showcase.js"
+    feishu_showcase_path = Path(__file__).resolve().parents[1] / "assets" / "js" / "feishu-showcase.js"
     feishu_showcase_text = (
         feishu_showcase_path.read_text(encoding="utf-8")
         if feishu_showcase_path.exists()

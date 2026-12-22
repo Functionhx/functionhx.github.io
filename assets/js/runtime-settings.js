@@ -8,7 +8,7 @@
   const REPOSITORY = "Functionhx/functionhx.github.io";
   const BRANCH = "site-settings";
   const FILE = "settings.json";
-  const CACHE_KEY = "functionhx:runtime-settings:v1";
+  const CACHE_KEY = "functionhx:runtime-settings:v2";
   const REFRESH_AFTER = 120000;
   const TIMEOUT = 5000;
   const FONTS = new Set(["anthropic-serif", "anthropic-sans", "system", "dyslexic", "wenkai"]);
@@ -110,7 +110,15 @@
       });
       if (response.status === 404) return {};
       if (!response.ok) throw new Error(`GitHub API ${response.status}`);
-      return sanitize(await response.json());
+      const raw = await response.json();
+      const settings = sanitize(raw);
+      // 旧版外观沿用构建时的新默认值，保留独立的彩蛋、字体和导航偏好。
+      if (raw?.version === 1) {
+        for (const key of ["season_effect", "loading_copy", "wind_strength", "away_title_delay", "training_card_visible"]) {
+          delete settings[key];
+        }
+      }
+      return settings;
     } finally {
       window.clearTimeout(timer);
     }

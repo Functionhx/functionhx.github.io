@@ -33,7 +33,7 @@
     // 这里先用它，回访的访客一打开就是最新的，不会先闪一下构建时写死的旧值。
     if (!isLocalPreview) {
       try {
-        const cached = JSON.parse(window.localStorage.getItem('functionhx:runtime-settings:v1') || 'null');
+        const cached = JSON.parse(window.localStorage.getItem('functionhx:runtime-settings:v2') || 'null');
         const live = cached && cached.settings;
         if (live) {
           if (supportedFonts.has(live.site_font)) root.dataset.publishedSiteFont = live.site_font;

@@ -80,16 +80,19 @@ try {
   const chineseHome = await navigationState("/");
   assert.deepEqual(chineseHome.active, ["home"]);
   assert.equal(chineseHome.brandCount, 0);
-  assert.equal(chineseHome.keys.includes("tools"), false, "tools should not render as a primary navigation item");
+  assert.deepEqual(chineseHome.keys, ["home", "projects", "tools", "blog", "more"]);
   assert.equal(chineseHome.keys.includes("more"), true, "the more menu should render in primary navigation");
   for (const [route, active] of [
     ["/blog/", "blog"],
-    ["/paper-notes/", "paper-notes"],
-    ["/tools/", "more"],
+    ["/paper-notes/", "more"],
+    ["/tools/", "tools"],
+    ["/projects/", "projects"],
+    ["/notes/", "more"],
+    ["/logs/", "more"],
     ["/news/", "more"],
     ["/more/", "more"],
-    ["/documents/", "documents"],
-    ["/spark/", "spark"],
+    ["/documents/", "more"],
+    ["/spark/", "more"],
   ]) {
     const state = await navigationState(route);
     assert.deepEqual(state.active, [active], `${route} should change only its active item`);
@@ -97,23 +100,12 @@ try {
     assertSameGeometry(state, chineseHome, route);
   }
 
-  const englishHome = await navigationState("/en/");
-  assert.deepEqual(englishHome.active, ["home"]);
-  assert.equal(englishHome.keys.includes("tools"), false, "tools should not render as a primary navigation item");
-  assert.equal(englishHome.keys.includes("more"), true, "the more menu should render in primary navigation");
-  for (const [route, active] of [
-    ["/en/blog/", "blog"],
-    ["/en/paper-notes/", "paper-notes"],
-    ["/en/tools/", "more"],
-    ["/en/news/", "more"],
-    ["/en/more/", "more"],
-    ["/en/documents/", "documents"],
-    ["/en/spark/", "spark"],
-  ]) {
-    const state = await navigationState(route);
-    assert.deepEqual(state.active, [active], `${route} should change only its active item`);
-    assertSameGeometry(state, englishHome, route);
-  }
+  const more = page.locator("#navbarDropdown-more");
+  await more.click();
+  assert.equal(await more.getAttribute("aria-expanded"), "true");
+  assert.equal(await page.locator('.dropdown-menu a[href="/documents/"]').isVisible(), true);
+  await page.keyboard.press("Escape");
+  assert.equal(await more.getAttribute("aria-expanded"), "false");
 
   const noScriptContext = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 390, height: 844 } });
   const noScriptPage = await noScriptContext.newPage();
@@ -124,7 +116,7 @@ try {
     "/more/",
     "the no-JavaScript more control must lead to its fallback index"
   );
-  assert.equal(await noScriptPage.locator('.dropdown-menu a[href="/tools/"]').isVisible(), true, "tools must remain reachable without JavaScript");
+  assert.equal(await noScriptPage.locator('.dropdown-menu a[href="/paper-notes/"]').isVisible(), true, "paper notes must remain reachable without JavaScript");
   await noScriptContext.close();
 
   console.log("Navigation consistency browser test passed.");

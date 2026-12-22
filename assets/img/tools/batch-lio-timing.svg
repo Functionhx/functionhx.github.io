@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 270">
+  <rect width="480" height="270" fill="#e7e7f2"/>
+  <g font-family="system-ui,sans-serif" fill="#25213d" font-size="18">
+    <text x="36" y="48" font-size="16" letter-spacing="1">quick-shack · 每帧平均耗时</text>
+    <text x="36" y="101">Point-LIO 式更新</text>
+    <text x="444" y="101" text-anchor="end">12.42 ms</text>
+    <rect x="36" y="116" width="408" height="17" fill="#a7a5c1"/>
+    <text x="36" y="181" font-weight="600">Batch-LIO</text>
+    <text x="444" y="181" text-anchor="end" font-weight="600">3.51 ms</text>
+    <rect x="36" y="196" width="115.3" height="17" fill="#604696"/>
+  </g>
+</svg>

@@ -301,6 +301,10 @@
           {% endfor %}
           {% for p in sorted_pages %}
             {% if p.nav and p.autogen == null and p.lang == current_lang %}
+              {% if p.translation_key == 'more' %}
+                {% include academic-nav-link.liquid %}
+                {% assign academic_shown = true %}
+              {% endif %}
               {% if p.dropdown %}
                 {% assign has_active_child = false %}
                 {% for child in p.children %}
@@ -361,7 +365,7 @@
                     {% assign nav_url = p.url %}
                   {% endif %}
                   <a class="nav-link" href="{{ nav_url | relative_url }}" data-nav-translation-key="{{ p.translation_key | escape }}">
-                    {{- p.title }}
+                    {{- p.nav_title | default: p.title }}
                     {% if page.url contains p.url %}
                       <span class="sr-only">(current)</span>
                     {% endif %}
@@ -370,7 +374,7 @@
               {% endif %}
             {% endif %}
           {% endfor %}
-          {% include academic-nav-link.liquid %}
+          {% unless academic_shown %}{% include academic-nav-link.liquid %}{% endunless %}
           {% if current_lang != 'en' %}
             {% include function-nav-tools.liquid %}
           {% else %}
