@@ -39,21 +39,6 @@
       {% endfor %}
     </nav>
   </section>
-  <section class="function-featured" aria-labelledby="featured-heading">
-    <div class="function-timeline-heading">
-      <h2 id="featured-heading">代表作品</h2>
-      <a href="{{ '/projects/' | relative_url }}">全部项目 <span aria-hidden="true">↗</span></a>
-    </div>
-    <div class="function-works">
-      {% for work in site.data.home.featured %}
-        <a href="{{ work.url | relative_url }}">
-          <img src="{{ work.image | relative_url | bust_file_cache }}" alt="{{ work.alt | escape }}" loading="lazy" decoding="async">
-          <h3>{{ work.title }} <span aria-hidden="true">→</span></h3>
-          <p>{{ work.note }}</p>
-        </a>
-      {% endfor %}
-    </div>
-  </section>
   {% if page.announcements.enabled %}
     {% assign updates = site.news | concat: site.posts | where: 'lang', 'zh' | sort: 'date' | reverse %}
     {% assign update_count = 0 %}

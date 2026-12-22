@@ -5,7 +5,7 @@ permalink: /documents/
 description: 通过飞书官方服务创建与整理云文档。
 lang: zh
 translation_key: documents
-nav: false
+nav: true
 nav_order: 12
 ---
 

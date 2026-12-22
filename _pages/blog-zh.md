@@ -5,8 +5,7 @@ title: 博客
 lang: zh
 translation_key: blog
 nav: true
-nav_order: 11
-nav_title: 写作
+nav_order: 1
 blog_kicker: FUNCTION · BLOG
 blog_name: 博客
 blog_description: 技术拆解、工程实践，以及不绕弯子的观点。

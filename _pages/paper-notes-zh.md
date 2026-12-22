@@ -5,7 +5,7 @@ permalink: /paper-notes/
 description: 记录论文的核心问题、方法脉络、证据边界与可复用启发。
 lang: zh
 translation_key: paper-notes
-nav: false
+nav: true
 nav_order: 2
 kind: paper-note
 search_path:

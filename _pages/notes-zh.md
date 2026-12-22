@@ -5,7 +5,7 @@ permalink: /notes/
 description: 见山是山，见山不是山，见山还是山。认知的一次次翻新，个人的思考，偶得的灵感。
 lang: zh
 translation_key: notes
-nav: false
+nav: true
 nav_order: 11
 kind: note
 feed_kinds:

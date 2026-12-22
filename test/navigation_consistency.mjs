@@ -80,43 +80,33 @@ try {
   const chineseHome = await navigationState("/");
   assert.deepEqual(chineseHome.active, ["home"]);
   assert.equal(chineseHome.brandCount, 0);
-  assert.deepEqual(chineseHome.keys, ["home", "projects", "tools", "blog", "more"]);
-  assert.equal(chineseHome.keys.includes("more"), true, "the more menu should render in primary navigation");
+  assert.deepEqual(chineseHome.keys, ["home", "blog", "paper-notes", "notes", "documents"]);
+  assert.equal(await page.locator(".function-featured").count(), 0);
+  assert.equal(await page.locator(".function-timeline").isVisible(), true);
   for (const [route, active] of [
     ["/blog/", "blog"],
-    ["/paper-notes/", "more"],
-    ["/tools/", "tools"],
-    ["/projects/", "projects"],
-    ["/notes/", "more"],
-    ["/logs/", "more"],
-    ["/news/", "more"],
-    ["/more/", "more"],
-    ["/documents/", "more"],
-    ["/spark/", "more"],
+    ["/paper-notes/", "paper-notes"],
+    ["/notes/", "notes"],
+    ["/documents/", "documents"],
+    ["/projects/", null],
+    ["/tools/", null],
+    ["/spark/", null],
+    ["/news/", null],
+    ["/logs/", null],
   ]) {
     const state = await navigationState(route);
-    assert.deepEqual(state.active, [active], `${route} should change only its active item`);
-    assert.equal(state.brandCount, 0, `${route} must not insert a page-specific brand`);
+    assert.deepEqual(state.active, active ? [active] : [], route);
+    assert.equal(state.brandCount, 0, route);
     assertSameGeometry(state, chineseHome, route);
   }
-
-  const more = page.locator("#navbarDropdown-more");
-  await more.click();
-  assert.equal(await more.getAttribute("aria-expanded"), "true");
-  assert.equal(await page.locator('.dropdown-menu a[href="/documents/"]').isVisible(), true);
-  await page.keyboard.press("Escape");
-  assert.equal(await more.getAttribute("aria-expanded"), "false");
 
   const noScriptContext = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 390, height: 844 } });
   const noScriptPage = await noScriptContext.newPage();
   await noScriptPage.goto(baseUrl, { waitUntil: "load" });
   assert.equal(await noScriptPage.locator("#navbarNav").isVisible(), true, "mobile navigation must remain visible without JavaScript");
-  assert.equal(
-    await noScriptPage.locator('[data-nav-translation-key="more"]').getAttribute("href"),
-    "/more/",
-    "the no-JavaScript more control must lead to its fallback index"
-  );
-  assert.equal(await noScriptPage.locator('.dropdown-menu a[href="/paper-notes/"]').isVisible(), true, "paper notes must remain reachable without JavaScript");
+  for (const path of ["/blog/", "/paper-notes/", "/notes/", "/documents/"]) {
+    assert.equal(await noScriptPage.locator(`#navbarNav a[href="${path}"]`).isVisible(), true, path);
+  }
   await noScriptContext.close();
 
   console.log("Navigation consistency browser test passed.");

@@ -562,7 +562,7 @@ def main() -> int:
             expected_active_key = "projects"
         elif route_without_language.startswith("/logs/"):
             expected_active_key = "logs"
-        if expected_active_key in {"paper-notes", "documents", "spark", "notes", "logs"} and expected_active_key not in expected_nav_keys:
+        if expected_active_key in {"paper-notes", "documents", "spark", "notes", "logs"} and "more" in expected_nav_keys and expected_active_key not in expected_nav_keys:
             expected_active_key = "more"
         expected_active_keys = (
             [expected_active_key] if expected_active_key in expected_nav_keys else []
