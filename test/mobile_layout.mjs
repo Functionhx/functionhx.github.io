@@ -47,7 +47,7 @@ const shots = process.env.MOBILE_SHOTS;
 if (shots) mkdirSync(shots, { recursive: true });
 
 const article = "/blog/2026/gpa/";
-const routes = ["/", "/blog/", article, "/projects/", "/notes/", "/paper-notes/", "/documents/", "/more/"];
+const routes = ["/", "/blog/", article, "/projects/", "/notes/", "/paper-notes/", "/more/"];
 
 async function tapTargets(page, selector, minimum) {
   const small = await page.$$eval(

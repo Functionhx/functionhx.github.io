@@ -21,10 +21,10 @@
   {% assign localized_description = site.description %}
   {% assign metadata_locale = 'en_US' %}
 {% else %}
-  {% assign author_name = '樊宇琛' %}
+  {% assign author_name = 'Function' %}
   {% assign site_identity = 'Function' %}
   {% assign home_title = 'Function' %}
-  {% assign localized_description = '樊宇琛的个人主页，记录项目、写作与工具，并以 Spark 汇集思考和工作日志。' %}
+  {% assign localized_description = 'Function 的技术博客，分享机器人、自动驾驶与软件工程的实验记录和开发工具。' %}
   {% assign metadata_locale = 'zh_CN' %}
 {% endif %}
 
@@ -99,6 +99,7 @@
   {% comment %} Social links generator for "sameAs schema" {% endcomment %}
   {% assign sameaslinks = '' | split: ',' %}
   {% for social in site.data.socials %}
+    {% unless social[0] == 'github_username' %}{% continue %}{% endunless %}
     {% case social[0] %}
       {% when 'acm_id' %}
         {% capture link %}https://dl.acm.org/profile/{{ social[1] }}/{% endcapture %}

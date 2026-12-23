@@ -42,7 +42,6 @@ REQUIRED_ROUTES = {
     "more": {"/more/"},
     "books": {"/books/"},
     "tools": {"/tools/"},
-    "documents": {"/documents/"},
     "notes": {"/notes/"},
     "notes-podcast": {"/notes/podcast/"},
     "logs": {"/logs/"},

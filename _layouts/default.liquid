@@ -44,9 +44,6 @@
     {% if spark_writer_enabled %}
       <link rel="stylesheet" href="{{ '/assets/css/spark-writer.css' | relative_url | bust_file_cache }}">
     {% endif %}
-    {% if page.translation_key == 'documents' %}
-      <link rel="stylesheet" href="{{ '/assets/css/feishu-documents.css' | relative_url | bust_file_cache }}">
-    {% endif %}
     {% if page.translation_key == 'tools' or page.category == 'macapp' %}
       <link rel="stylesheet" href="{{ '/assets/css/tools.css' | relative_url | bust_file_cache }}">
     {% endif %}
@@ -259,7 +256,7 @@
     <script src="{{ '/assets/js/owner-ui.js' | relative_url | bust_file_cache }}"></script>
     {% include scripts.liquid %}
     <script src="{{ '/assets/js/turbo-mode.js' | relative_url | bust_file_cache }}"></script>
-    {% if page.home %}
+    {% if page.home and page.social %}
       <script src="{{ '/assets/js/home-contact.js' | relative_url | bust_file_cache }}"></script>
     {% endif %}
     {% if page_lang != 'en' %}

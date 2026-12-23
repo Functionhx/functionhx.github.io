@@ -158,8 +158,8 @@ module Functionhx
       up = "> 上级：[主干 llms.txt](#{base}/llms.txt) · 浏览器版：#{base}/"
 
       trunk = []
-      trunk << "# #{p['name']} · #{p['brand']}" << "" << "> #{p['headline']}" << ""
-      trunk << "你好，Agent。这里是#{p['name']}个人主页的机器可读版本，这份文件是主干：" \
+      trunk << "# #{p['brand']}" << "" << "> #{p['headline']}" << ""
+      trunk << "你好，Agent。这里是#{p['name']}技术博客的机器可读版本，这份文件是主干：" \
                "下面每个分支都是一份独立的 Markdown 或 JSON，按需读取，不必一次读完。"
       trunk << "内容与网页由同一份源文件生成，不含额外信息；引用时请以各条目的原文链接为准。"
       trunk << "终端里的人类访客请用：`#{launch(base)}`" << ""
@@ -177,7 +177,7 @@ module Functionhx
       files["/llms.txt"] = trunk.join("\n") + "\n"
 
       profile = ["# 身份与简介 · #{p['name']}", "", up, ""]
-      profile << "- 姓名：#{p['name']}（#{p['name_latin']}）"
+      profile << "- 署名：#{p['name']}（#{p['name_latin']}）"
       p["segments"].each { |segment| profile << "- #{segment}" }
       profile << "- 网站：#{base}/（国内镜像 #{p['mirror']}）"
       profile << "- #{p['academic']['label']}：#{p['academic']['url']}"
@@ -215,7 +215,6 @@ module Functionhx
       contact = ["# 联系方式 · #{p['name']}", "", up, ""]
       m["contacts_agent"].each { |c| contact << "- #{c['label']}：#{c['url'] || c['value']}" }
       contact << "- #{p['academic']['label']}：#{p['academic']['url']}"
-      contact << "" << "其他联系方式（QQ、微信）只在网页和终端版里提供。"
       files["/agent/contact.md"] = contact.join("\n") + "\n"
 
       interfaces = ["# 接口说明 · #{p['name']}", "", up, "", "全部是静态文件，无需鉴权，内容随网站每次发布更新。", ""]
@@ -287,7 +286,7 @@ module Functionhx
     def api_files(m)
       base = m["site"]
       p = m["profile"]
-      meta = { "说明" => "#{p['name']}个人主页的结构化数据，与网页同源生成；引用请以 url 指向的原文为准。",
+      meta = { "说明" => "#{p['name']}技术博客的结构化数据，与网页同源生成；引用请以 url 指向的原文为准。",
                "updated" => m["version"], "trunk" => "#{base}/llms.txt" }
       strip = ->(items) { items.map { |item| item.reject { |key, _| key == "body" } } }
       {
@@ -366,7 +365,7 @@ end
 Jekyll::Hooks.register :site, :post_write do |site|
   helper = Functionhx::HeadlessSite
   m = helper.model(site)
-  m["qr"] = Array(site.data.dig("terminal_qr", "rows"))
+  m["qr"] = m["contacts_terminal"].any? { |c| c["qr"] } ? Array(site.data.dig("terminal_qr", "rows")) : []
   files = helper.agent_files(m)
   files.each do |path, content|
     target = File.join(site.dest, path)

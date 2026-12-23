@@ -2,14 +2,14 @@
 # Site settings
 # -----------------------------------------------------------------------------
 
-title: blank # the website title (if blank, full name will be used instead)
-first_name: Yuchen
+title: Function
+first_name: Function
 middle_name:
-last_name: Fan
+last_name:
 contact_note: >
   You can even add a little note about which of these is the best way to reach you.
 description: > # the ">" symbol means to ignore newlines until "footer_text:"
-  Yuchen Fan's bilingual al-folio for robotics research, engineering projects, useful tools, writing, notes, and work logs.
+  Function 的技术博客，分享机器人、自动驾驶与软件工程的实验记录和开发工具。
 footer_text: >
   Powered by <a href="https://jekyllrb.com/" target="_blank">Jekyll</a> with
   <a href="https://github.com/alshedivat/al-folio">al-folio</a> theme.
@@ -219,6 +219,7 @@ kramdown:
 # Includes & excludes
 include: ["_pages"]
 exclude:
+  - assets/json/resume.json
   - AGENTS.md
   - al-folio-upgrade-report.md
   - bin/

@@ -2,8 +2,8 @@
 # 其余内容（文章、项目、动态）都由 _plugins/headless_site.rb 从站内现有记录生成，不在这里重复。
 # 这里只放别处没有结构化字段的身份信息，数值与首页、_data/socials.yml 保持一致。
 
-name: 樊宇琛
-name_latin: Yuchen Fan
+name: Function
+name_latin: "@Functionhx"
 brand: Function
 # 一句话简介取首页（_pages/about-zh.md）的 subtitle，这里不重复。
 
@@ -16,45 +16,14 @@ academic:
   label: 学术主页（英文）
   url: https://functionhx.github.io/academic/
 
-# 两个版本各自公开哪些联系方式。
-# terminal：给只有命令行的人看（/cli、/cli.py），与网页上公开的一致，含微信二维码。
-# agent：给 Agent 看（/llms.txt、/api/*.json），只给最少的入口，减少被批量抓取的面。
+# 技术站只保留 GitHub 入口。
 contacts:
-  - key: email
-    label: 邮箱
-    value: functionhx@gmail.com
-    url: mailto:functionhx@gmail.com
-    terminal: true
-    agent: true
   - key: github
     label: GitHub
     value: github.com/Functionhx
     url: https://github.com/Functionhx
     terminal: true
     agent: true
-  - key: huggingface
-    label: Hugging Face
-    value: huggingface.co/Func-nano
-    url: https://huggingface.co/Func-nano
-    terminal: true
-    agent: false
-  - key: kaggle
-    label: Kaggle
-    value: kaggle.com/funcnano
-    url: https://www.kaggle.com/funcnano
-    terminal: true
-    agent: false
-  - key: qq
-    label: QQ
-    value: "2994114386"
-    terminal: true
-    agent: false
-  - key: wechat
-    label: 微信
-    value: 扫下方二维码
-    terminal: true
-    agent: false
-    qr: true
 
 # 机器版收录的栏目页（白名单）。论文页只有主题自带的示例文献，teaching / people / books 也是示例，都不收。
 sections:

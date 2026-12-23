@@ -1,5 +1,5 @@
 #!/bin/sh
-# ƒ Function —— 樊宇琛的终端主页
+# ƒ Function —— 技术博客终端版
 #
 #   curl -sL functionhx.github.io/sh | sh                 打开交互界面
 #   curl -sL functionhx.github.io/sh | sh -s install      装成命令，之后输入 functionhx 即可
@@ -26,7 +26,7 @@ main() {
 
 usage() {
     cat <<'USAGE'
-functionhx —— 樊宇琛的终端主页
+functionhx —— 技术博客终端版
   functionhx              打开交互界面（输入 / 查看命令）
   functionhx --card       打印彩色名片
   functionhx uninstall    卸载

@@ -28,7 +28,6 @@ EXPECTED_ROUTES = (
     "/more/",
     "/books/",
     "/tools/",
-    "/documents/",
     "/tools/kaggle-agent/",
     "/tools/usage-agent/",
     "/notes/",
@@ -40,7 +39,7 @@ EXPECTED_ROUTES = (
 SKIP_SCHEMES = {"mailto", "tel", "javascript", "data"}
 # No owner-approved resume is published. Removing a menu or search result alone
 # must never allow the retired starter CV to be shipped again at its old URL.
-RETIRED_ROUTES = {"/cv/", "/en/cv/"}
+RETIRED_ROUTES = {"/cv/", "/en/cv/", "/documents/", "/en/documents/"}
 
 
 class PageParser(HTMLParser):
@@ -385,13 +384,13 @@ def main() -> int:
 
     for route in RETIRED_ROUTES:
         if route_file(site, route).exists() or (site / f"{route.strip('/')}.html").exists():
-            errors.append(f"{route}: retired template CV must not be generated")
+            errors.append(f"{route}: retired page must not be generated")
     sitemap = site / "sitemap.xml"
     if sitemap.is_file():
         sitemap_text = sitemap.read_text(encoding="utf-8")
         for route in RETIRED_ROUTES:
             if f"{route}</loc>" in sitemap_text:
-                errors.append(f"{route}: retired template CV remains in the sitemap")
+                errors.append(f"{route}: retired page remains in the sitemap")
 
     # Server-side sources and ops config live in the repo but must never be served as site files.
     for leaked in ("magic-search", "deploy", "spark-vault", "letter-mailer", "pet-brain", "terminal", "requirements.txt"):
@@ -552,8 +551,6 @@ def main() -> int:
             expected_active_key = "news" if "news" in expected_nav_keys else "more"
         elif route_without_language.startswith("/more/"):
             expected_active_key = "more"
-        elif route_without_language.startswith("/documents/"):
-            expected_active_key = "documents"
         elif route_without_language.startswith("/spark/"):
             expected_active_key = "spark"
         elif route_without_language.startswith("/notes/"):
@@ -562,7 +559,7 @@ def main() -> int:
             expected_active_key = "projects"
         elif route_without_language.startswith("/logs/"):
             expected_active_key = "logs"
-        if expected_active_key in {"paper-notes", "documents", "spark", "notes", "logs"} and "more" in expected_nav_keys and expected_active_key not in expected_nav_keys:
+        if expected_active_key in {"paper-notes", "spark", "notes", "logs"} and "more" in expected_nav_keys and expected_active_key not in expected_nav_keys:
             expected_active_key = "more"
         expected_active_keys = (
             [expected_active_key] if expected_active_key in expected_nav_keys else []
@@ -588,7 +585,7 @@ def main() -> int:
         if not parser:
             continue
         heading = " ".join(" ".join(parser.h1_text).split())
-        expected_identity = "樊宇琛"
+        expected_identity = "Function"
         if expected_identity not in heading:
             errors.append(
                 f"{route}: expected identity heading {expected_identity!r}, found {heading!r}"
@@ -627,16 +624,10 @@ def main() -> int:
         ):
             if required_asset not in html:
                 errors.append(f"{route}: missing optimized asset {required_asset}")
-        portrait_assets = (
-            "/assets/img/prof_pic-480.webp",
-            "/assets/img/prof_pic-800.webp",
-            "/assets/css/function-home.css",
-        )
-        for portrait_asset in portrait_assets:
-            if portrait_asset not in html:
-                errors.append(f"{route}: missing optimized portrait asset {portrait_asset}")
+        if "/assets/css/function-home.css" not in html:
+            errors.append(f"{route}: missing homepage stylesheet")
         for eager_asset in (
-            "/assets/img/prof_pic.jpg",
+            "/assets/img/prof_pic",
             "mathjax@",
             "masonry.pkgd",
             "imagesloaded.pkgd",
@@ -654,11 +645,11 @@ def main() -> int:
                 errors.append(f"{route}: removed homepage content still renders: {removed_home_content!r}")
 
     chinese_home = route_file(site, "/").read_text(encoding="utf-8")
-    for home_marker in ('class="function-intro"', 'class="function-directory"', 'class="function-events"', 'id="contact-heading"'):
+    for home_marker in ('class="function-intro"', 'class="function-timeline"', 'class="function-events"', 'class="function-contact-links"'):
         if home_marker not in chinese_home:
             errors.append(f"/: approved homepage section missing: {home_marker}")
-    if chinese_home.count('class="function-directory-link"') != 4:
-        errors.append("/: homepage must keep its four collection entrances")
+    if 'class="function-directory"' in chinese_home or chinese_home.count('class="function-events"') != 1:
+        errors.append("/: expected one article list in place of the directory")
     for removed_home_asset in ("batch-results.png", "project-featured", "/assets/js/progress-bar.js"):
         if removed_home_asset in chinese_home:
             errors.append(f"/: removed prototype showcase or conflicting runtime: {removed_home_asset}")
@@ -727,45 +718,6 @@ def main() -> int:
             errors.append(f"{route}: Kaggle Agent ARC-AGI-2 cover missing")
         if arc_agi_2_remote_cover in html:
             errors.append(f"{route}: Kaggle Agent cover must be served locally")
-
-    documents_zh = route_file(site, "/documents/").read_text(encoding="utf-8")
-    for route, html in (("/documents/", documents_zh),):
-        for required_id in (
-            "feishu-public-library",
-            "feishu-public-list",
-            "feishu-public-list-status",
-        ):
-            if f'id="{required_id}"' not in html:
-                errors.append(f"{route}: missing public Feishu showcase #{required_id}")
-        if "/assets/js/feishu-showcase.js" not in html:
-            errors.append(f"{route}: public Feishu showcase client is missing")
-    for required_id in (
-        "feishu-document-dialog",
-        "feishu-document-creator",
-        "feishu-document-status",
-        "feishu-document-title",
-        "feishu-document-connect",
-        "feishu-document-submit",
-        "feishu-document-result",
-        "feishu-document-library",
-        "feishu-document-list",
-        "feishu-document-list-status",
-        "feishu-document-refresh",
-        "feishu-document-delete-dialog",
-        "feishu-document-delete-form",
-        "feishu-document-delete-title",
-        "feishu-document-delete-status",
-        "feishu-document-delete-cancel",
-        "feishu-document-delete-submit",
-    ):
-        if f'id="{required_id}"' not in documents_zh:
-            errors.append(f"/documents/: missing Feishu creation control #{required_id}")
-    if 'data-author-action="feishu-document-create"' not in documents_zh:
-        errors.append("/documents/: contextual pencil is missing Feishu creation")
-    if 'data-author-action="source-edit"' in documents_zh:
-        errors.append("/documents/: contextual pencil must not expose generic page editing")
-    if "/assets/js/feishu-documents.js" in documents_zh:
-        errors.append("/documents/: Feishu creation code must load only after owner intent")
 
     feishu_client_path = Path(__file__).resolve().parents[1] / "assets" / "js" / "feishu-documents.js"
     feishu_client_text = (
@@ -875,11 +827,12 @@ def main() -> int:
         if "giscus" in html:
             errors.append(f"{route}: removed comment thread still renders")
 
-    required_social_links = {
+    required_links = {
         "mailto:functionhx@gmail.com",
         "mailto:2994114386@qq.com",
         "tencent://message/?uin=2994114386&Site=Magic&Menu=yes",
         "https://github.com/Functionhx",
+        "https://scholar.fanyuchen.com.cn/",
         "https://www.kaggle.com/funcnano",
         "https://www.linkedin.com/in/zaizai-fan-152611414",
         "https://huggingface.co/Func-nano",
@@ -890,6 +843,8 @@ def main() -> int:
         if not parser:
             continue
         html = route_file(site, route).read_text(encoding="utf-8")
+        if "樊宇琛" in html or "Yuchen Fan" in html:
+            errors.append(f"{route}: unexpected personal name")
         for official_brand_asset in (
             "/assets/img/social/gmail.svg",
             "/assets/img/social/huggingface.svg",
@@ -939,16 +894,21 @@ def main() -> int:
         }.intersection(parser.links)
         if external_editors:
             errors.append(f"{route}: external editor link leaked {sorted(external_editors)}")
-        missing_links = required_social_links.difference(parser.links)
+        missing_links = required_links.difference(parser.links)
         if missing_links:
-            errors.append(f"{route}: missing social links {sorted(missing_links)}")
+            errors.append(f"{route}: missing technical links {sorted(missing_links)}")
 
-    for route in ("/", "/news/"):
-        html = route_file(site, route).read_text(encoding="utf-8")
-        if 'class="activity-feed__edit owner-only-control"' not in html:
-            errors.append(f"{route}: existing activity rows must expose verified-owner editing")
-        if 'data-source-path="_news/' not in html:
-            errors.append(f"{route}: activity editor is not bound to its _news source")
+    news_html = route_file(site, "/news/").read_text(encoding="utf-8")
+    if 'class="activity-feed__edit owner-only-control"' not in news_html:
+        errors.append("/news/: existing activity rows must expose verified-owner editing")
+    if 'data-source-path="_news/' not in news_html:
+        errors.append("/news/: activity editor is not bound to its _news source")
+
+    articles = chinese_home.partition('<ol class="function-events">')[2].partition("</ol>")[0]
+    links = re.findall(r'<a href="(/blog/[^"]+)"', articles)
+    dates = re.findall(r'<time datetime="([0-9-]+)"', articles)
+    if not links or len(links) != len(dates) or dates != sorted(dates, reverse=True):
+        errors.append("/: expected dated blog articles in newest-first order")
 
     for asset in (
         "assets/css/inline-editor.css",
@@ -994,7 +954,7 @@ def main() -> int:
         documents = index.get("documents", [])
         chunks = index.get("chunks", [])
         if any(document.get("translation_key") == "cv" or document.get("url") in RETIRED_ROUTES for document in documents):
-            errors.append(f"/assets/search/index-{language}.json: retired template CV remains searchable")
+            errors.append(f"/assets/search/index-{language}.json: retired page remains searchable")
         if not documents or len(chunks) < len(documents):
             errors.append(
                 f"/assets/search/index-{language}.json: incomplete public index "
@@ -1108,7 +1068,7 @@ def main() -> int:
             if not split.netloc or split.hostname in {"functionhx.github.io", "fanyuchen.com.cn", "www.fanyuchen.com.cn"}:
                 normalized_route = unquote(split.path).removesuffix("index.html").rstrip("/") + "/"
                 if normalized_route in RETIRED_ROUTES:
-                    errors.append(f"{page_route}: link to retired template CV {href!r}")
+                    errors.append(f"{page_route}: link to retired page {href!r}")
             if split.scheme in SKIP_SCHEMES or split.netloc:
                 continue
             if not split.path or split.path.startswith("#"):

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""ƒ Function — 樊宇琛的终端主页。
+"""ƒ Function — 技术博客终端版。
 
     curl -sL functionhx.github.io/sh | sh                 （/sh 每次取最新的本文件并运行）
     curl -sL functionhx.github.io/sh | sh -s install      装成 functionhx 命令
@@ -332,7 +332,7 @@ COMMANDS = [
     ("/projects", "项目与研究", ["/项目"]),
     ("/tools", "工具", ["/工具"]),
     ("/news", "动态", ["/动态"]),
-    ("/contact", "联系方式与微信二维码", ["/联系", "/qr", "/二维码"]),
+    ("/contact", "项目与学术链接", ["/联系"]),
     ("/search", "搜索全部内容，例如 /search lio", ["/搜索", "/s"]),
     ("/open", "打开当前列表第 N 项，例如 /open 2", ["/打开"]),
     ("/web", "显示当前内容的网页地址", ["/网页", "/url"]),
