@@ -12,9 +12,11 @@
   const grid = card.querySelector("[data-contrail-grid]");
   const tooltip = card.querySelector("[data-contrail-tooltip]");
 
-  // 与 ActivityHeatmap.jsx 相同的尺寸：52 周、12px 格子、3px 间距、26px 星期标签列，每周从周日开始。
+  // 与 ActivityHeatmap.jsx 相同的基准：52 周、12px 格子、3px 间距、26px 星期标签列，每周从周日开始。
+  // 格子的实际大小由 fitHeatmap 按卡片宽度算；缩到 9px 仍放不下 52 周时才横向滚动。
   const WEEKS = 52;
   const CELL_SIZE = 12;
+  const MIN_CELL_SIZE = 9;
   const CELL_GAP = 3;
   const LABEL_WIDTH = 26;
   const DAY_LABELS = ["日", "一", "二", "三", "四", "五", "六"];
@@ -155,20 +157,18 @@
   }
 
   function renderHeatmap({ weeks, markers }) {
-    const columns = `${LABEL_WIDTH}px repeat(${weeks.length}, ${CELL_SIZE}px)`;
-    grid.style.minWidth = `${LABEL_WIDTH + weeks.length * CELL_SIZE + (weeks.length - 1) * CELL_GAP}px`;
-
     const months = element("div", "usage-heatmap-months");
-    months.style.gridTemplateColumns = columns;
     months.append(element("span"));
     for (const marker of markers) {
       const label = element("span", "", marker.label);
+      label.dataset.week = String(marker.index);
       label.style.gridColumnStart = String(marker.index + 2);
+      // 月份落在最后一列时向左对齐，免得文字撑出一段多余的横向滚动。
+      if (marker.index === weeks.length - 1) label.style.justifySelf = "end";
       months.append(label);
     }
 
     const body = element("div", "usage-heatmap-grid");
-    body.style.gridTemplateColumns = columns;
     const days = element("div", "usage-heatmap-days");
     DAY_LABELS.forEach((label) => days.append(element("span", "", label)));
     const cells = element("div", "usage-heatmap-cells");
@@ -184,8 +184,44 @@
     );
     body.append(days, cells);
     grid.replaceChildren(months, body);
-    // 与 Contrail 一样，横向放不下时默认滚到最近几周。
-    scroller.scrollLeft = scroller.scrollWidth;
+
+    fitHeatmap(weeks.length);
+    scroller.addEventListener("scroll", syncMonths, { passive: true });
+    if ("ResizeObserver" in window) new ResizeObserver(() => fitHeatmap(weeks.length)).observe(scroller);
+  }
+
+  let step = CELL_SIZE + CELL_GAP;
+  let fittedWidth = 0;
+
+  // 让可见区域正好是整数列：余下的零头并进星期标签列，左右两侧都不会露出半个格子。
+  function fitHeatmap(count) {
+    const width = scroller.clientWidth;
+    if (!width || width === fittedWidth) return;
+    // 第一次、以及原本停在最右时，都停在最近几周（与 Contrail 一样）；否则留在正在看的那一周。
+    const atEnd = !fittedWidth || scroller.scrollLeft + fittedWidth >= scroller.scrollWidth - 2;
+    const firstWeek = Math.round(scroller.scrollLeft / step);
+    fittedWidth = width;
+
+    // 高分屏按 0.5px 取整：1/3px 这类尺寸乘上 52 列会累积出误差。
+    const ratio = window.devicePixelRatio >= 2 ? 2 : 1;
+    const sizeFor = (columns) => Math.floor(((width - LABEL_WIDTH) / columns - CELL_GAP) * ratio) / ratio;
+    const visible = sizeFor(count) >= MIN_CELL_SIZE ? count : Math.max(1, Math.floor((width - LABEL_WIDTH) / (CELL_SIZE + CELL_GAP)));
+    const size = sizeFor(visible);
+    step = size + CELL_GAP;
+    const labelWidth = width - visible * step;
+
+    grid.style.setProperty("--usage-cell-size", `${size}px`);
+    grid.style.setProperty("--usage-columns", `${labelWidth}px repeat(${count}, ${size}px)`);
+    grid.style.minWidth = `${labelWidth + count * step}px`;
+    scroller.scrollLeft = atEnd ? scroller.scrollWidth : firstWeek * step;
+    syncMonths();
+  }
+
+  // 已经滚到星期标签下面的月份整个隐藏，不留半个「月」字。
+  function syncMonths() {
+    grid.querySelectorAll("[data-week]").forEach((label) => {
+      label.style.visibility = Number(label.dataset.week) * step < scroller.scrollLeft - 1 ? "hidden" : "";
+    });
   }
 
   // 悬停提示照搬 ActivityHeatmap 的 2D tooltip：日期 + Level 徽标、当天 token、按模型拆分。

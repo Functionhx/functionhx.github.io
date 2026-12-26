@@ -103,7 +103,8 @@
 }
 
 .online-tool-card__cover {
-  aspect-ratio: 16 / 10;
+  /* 封面图都是 16:9，同比例展示才不会裁掉两侧的字。 */
+  aspect-ratio: 16 / 9;
   overflow: hidden;
   border-bottom: 1px solid var(--global-divider-color);
   background: var(--function-wash);
@@ -236,7 +237,7 @@
   position: relative;
   display: grid;
   place-items: center;
-  aspect-ratio: 16 / 10;
+  aspect-ratio: 16 / 9;
   overflow: hidden;
   border-bottom: 1px solid var(--global-divider-color);
   background: var(--function-wash);
@@ -248,6 +249,14 @@
   height: 76%;
   object-fit: contain;
   filter: drop-shadow(0 6px 14px rgb(0 0 0 / 12%));
+}
+
+/* 应用图标是不透明的方图，按 macOS 图标的圆角裁掉四个直角。 */
+:is(.macapp-card__visual--bridge, .macapp-card__visual--launchpad) img {
+  width: min(38%, 220px);
+  height: auto;
+  aspect-ratio: 1;
+  border-radius: 22%;
 }
 
 .macapp-card__visual--notes img {
@@ -449,7 +458,7 @@
   }
 
   .macapp-card__visual {
-    aspect-ratio: 16 / 10;
+    aspect-ratio: 16 / 9;
     border-right: 0;
     border-bottom: 1px solid var(--global-divider-color);
   }

@@ -3,6 +3,9 @@
   <section class="function-intro" aria-labelledby="function-name">
     <div class="function-intro-copy">
       <h1 id="function-name" class="sr-only">Function</h1>
+      {% if page.subtitle %}
+        <p class="function-tagline">{{ page.subtitle | escape }}</p>
+      {% endif %}
       <section class="function-introduction" id="introduction" aria-label="项目与工具">{{ content }}</section>
       {% assign academic = site.data.academic.zh %}
       {% capture external_arrow %}

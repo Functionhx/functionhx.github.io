@@ -44,6 +44,7 @@ SERIF_TAGS = {"h1", "h2", "h3"}
 SERIF_CLASSES = {
     "post-title",
     "function-directory-title",
+    "function-tagline",
     "function-wordmark",
     "function-mobile-brand",
     "writing-topics",
