@@ -34,5 +34,5 @@ overrides:
     gem_version: 1.0.12
     upstream_path: _layouts/default.liquid
     upstream_sha256: 4b713c35f7383692b99f4f1086123acbc3cb247e775a4cebe39985b5302fb9b2
-    local_sha256: a3f8ab65c2cf33328c374a102baed769c2ecf9f2131f2f750ba3804b1b96233b
+    local_sha256: 41c4d6794cb080c03c883ce68b3efdf60844f2121ecc5b3bb8ed39ec0da3a9e3
     acknowledged_at: "2026-07-31"

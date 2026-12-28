@@ -15,7 +15,7 @@ module Functionhx
 
     SECTION_NAMES = {
       "zh" => {
-        "posts" => "博客",
+        "posts" => "见山",
         "paper-notes" => "论文札记",
         "spark" => "Spark",
         "projects" => "项目",
@@ -41,7 +41,7 @@ module Functionhx
       "home" => { "zh" => "关于", "en" => "About" },
       "blog" => { "zh" => "博客", "en" => "Blog" },
       "spark" => { "zh" => "Spark", "en" => "Spark" },
-      "notes" => { "zh" => "Spark", "en" => "Spark" },
+      "notes" => { "zh" => "见山", "en" => "Notes" },
       "logs" => { "zh" => "Spark", "en" => "Spark" },
       "tools" => { "zh" => "工具", "en" => "Tools" },
       "projects" => { "zh" => "项目", "en" => "Projects" },
@@ -175,7 +175,7 @@ module Functionhx
         collection = record.respond_to?(:collection) && record.collection ? record.collection.label : "pages"
         section = case collection
                   when "posts"
-                    { "note" => %w[spark notes], "log" => %w[spark logs], "paper-note" => "paper-notes" }.fetch(data["kind"], "blog")
+                    { "note" => %w[spark notes], "log" => %w[spark logs], "paper-note" => "paper-notes" }.fetch(data["kind"], %w[blog notes])
                   when "projects"
                     data["kind"] == "tool" ? "tools" : "projects"
                   when "teachings" then "teaching"

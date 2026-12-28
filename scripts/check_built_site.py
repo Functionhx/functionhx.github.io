@@ -905,10 +905,10 @@ def main() -> int:
         errors.append("/news/: activity editor is not bound to its _news source")
 
     articles = chinese_home.partition('<ol class="function-events">')[2].partition("</ol>")[0]
-    links = re.findall(r'<a href="(/blog/[^"]+)"', articles)
+    links = re.findall(r'<a href="(/(?:blog|notes)/[^"]+)"', articles)
     dates = re.findall(r'<time datetime="([0-9-]+)"', articles)
     if not links or len(links) != len(dates) or dates != sorted(dates, reverse=True):
-        errors.append("/: expected dated blog articles in newest-first order")
+        errors.append("/: expected dated paper notes and notes in newest-first order")
 
     for asset in (
         "assets/css/inline-editor.css",

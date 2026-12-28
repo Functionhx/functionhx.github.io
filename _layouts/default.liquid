@@ -136,7 +136,7 @@
       带查询参数的链接、新窗口、下载和站长专用入口都不预渲染；其它浏览器仍由 navigation-performance.js 悬停预取。
     -->
     {% assign speculation_here = page.url | replace: 'index.html', '' -%}
-    {% assign speculation_pages = '/|/blog/index.html' | split: '|' -%}
+    {% assign speculation_pages = '/|/paper-notes/index.html' | split: '|' -%}
     {% assign speculation_eager = '' | split: '' -%}
     {% for speculation_page in speculation_pages -%}
       {% assign speculation_normal = speculation_page | replace: 'index.html', '' -%}

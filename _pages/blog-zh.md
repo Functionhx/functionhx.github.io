@@ -4,7 +4,8 @@ permalink: /blog/
 title: 博客
 lang: zh
 translation_key: blog
-nav: true
+# 2026-12-26 起不再作为栏目展示；页面与文章原链接保留，改回 true 即恢复。
+nav: false
 nav_order: 1
 blog_kicker: FUNCTION · BLOG
 blog_name: 博客

@@ -259,14 +259,14 @@ try {
   await page.locator("#search-toggle").click();
   const search = page.locator("#magic-search-dialog");
   await search.waitFor({ state: "visible" });
-  await search.locator(".magic-search__input").fill("具身");
+  await search.locator(".magic-search__input").fill("审稿");
 
-  const titleEvidence = search.locator(".magic-search__result-title .magic-search__match", { hasText: "具身" });
+  const titleEvidence = search.locator(".magic-search__result-title .magic-search__match", { hasText: "审稿" });
   const bodyEvidence = search.locator(".magic-search__evidence").filter({ hasText: "正文" });
   await titleEvidence.first().waitFor({ state: "visible" });
   await bodyEvidence.first().waitFor({ state: "visible" });
   assert.ok(
-    await bodyEvidence.first().locator(".magic-search__match", { hasText: "具身" }).count(),
+    await bodyEvidence.first().locator(".magic-search__match", { hasText: "审稿" }).count(),
     "body matches should expose highlighted context"
   );
 

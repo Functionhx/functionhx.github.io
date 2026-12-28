@@ -100,11 +100,6 @@
   font: 600 15px/1.5 var(--site-font-family);
   letter-spacing: 0;
 }
-.function-timeline-heading > a {
-  color: var(--global-text-color-light);
-  font-size: 13.5px;
-  line-height: 1.5;
-}
 .function-events {
   margin: 0;
   padding: 0;
@@ -126,14 +121,19 @@
 .function-event h3 a {
   color: var(--global-text-color);
 }
-.function-event h3 a:hover,
-.function-timeline-heading > a:hover {
+.function-event h3 a:hover {
   color: var(--global-theme-color);
+}
+.function-event-meta {
+  display: flex;
+  gap: 12px;
+  margin: 0;
+  color: var(--global-text-color-light);
+  font-size: 12.5px;
+  line-height: 1.6;
 }
 .function-event time {
   white-space: nowrap;
-  color: var(--global-text-color-light);
-  font-size: 12px;
   font-variant-numeric: tabular-nums;
 }
 
@@ -661,17 +661,17 @@ html[data-published-training-card-visible="false"] [data-training-card] {
   margin: 0;
 }
 .function-home .social .contact-icons a {
-  flex: 0 0 48px;
-  width: 48px;
-  height: 48px;
+  flex: 0 0 56px;
+  width: 56px;
+  height: 56px;
 }
 .function-home .social .contact-icons a > :is(i, img, svg),
 .function-home .social .contact-icons a > svg image {
-  width: 32px;
-  height: 32px;
+  width: 44px;
+  height: 44px;
 }
 .function-home .social .contact-icons a > i {
-  font-size: 32px;
+  font-size: 44px;
 }
 .function-colophon {
   display: flex;
@@ -701,7 +701,7 @@ html[data-published-training-card-visible="false"] [data-training-card] {
     grid-column: auto;
     justify-content: flex-start;
     gap: 16px;
-    margin-top: 22px;
+    margin: 20px 0 0 -6px;
   }
 }
 @media (max-width: 760px) {
@@ -737,12 +737,12 @@ html[data-published-training-card-visible="false"] [data-training-card] {
   }
   .function-home .social .contact-icons {
     display: grid;
-    grid-template-columns: repeat(4, 48px);
+    grid-template-columns: repeat(4, 56px);
     justify-content: space-between;
     gap: 12px;
-    max-width: 320px;
-    /* 图标在 48px 点击区里居中，左移半个留白，与正文左缘对齐。 */
-    margin: 18px 0 0 -8px;
+    max-width: 340px;
+    /* 图标在 56px 点击区里居中，左移半个留白，与正文左缘对齐。 */
+    margin: 18px 0 0 -6px;
   }
   .function-colophon {
     gap: 12px;

@@ -17,4 +17,4 @@ labels:
 news_path: /news/
 ---
 
-<p class="function-interest"><a href="/projects/">机器人项目</a> · <a href="/tools/">自制工具</a></p>
+<p class="function-interest"><a href="/paper-notes/">论文札记</a> · <a href="/notes/">见山</a></p>

@@ -80,11 +80,11 @@ try {
   const chineseHome = await navigationState("/");
   assert.deepEqual(chineseHome.active, ["home"]);
   assert.equal(chineseHome.brandCount, 0);
-  assert.deepEqual(chineseHome.keys, ["home", "blog", "paper-notes", "notes"]);
+  assert.deepEqual(chineseHome.keys, ["home", "paper-notes", "notes"]);
   assert.equal(await page.locator(".function-featured").count(), 0);
   assert.equal(await page.locator(".function-timeline").isVisible(), true);
   for (const [route, active] of [
-    ["/blog/", "blog"],
+    ["/blog/", null],
     ["/paper-notes/", "paper-notes"],
     ["/notes/", "notes"],
     ["/projects/", null],
@@ -103,7 +103,7 @@ try {
   const noScriptPage = await noScriptContext.newPage();
   await noScriptPage.goto(baseUrl, { waitUntil: "load" });
   assert.equal(await noScriptPage.locator("#navbarNav").isVisible(), true, "mobile navigation must remain visible without JavaScript");
-  for (const path of ["/blog/", "/paper-notes/", "/notes/"]) {
+  for (const path of ["/paper-notes/", "/notes/"]) {
     assert.equal(await noScriptPage.locator(`#navbarNav a[href="${path}"]`).isVisible(), true, path);
   }
   await noScriptContext.close();

@@ -152,8 +152,8 @@ for (const scheme of ["light", "dark"]) {
     await tapTargets(page, ".post-dock__done > *", 44);
     if (shots) await page.screenshot({ path: `${shots}/${scheme}-${width}-done.png` });
 
-    // ---------- 博客页：筛选收成一行，第一屏能看到文章 ----------
-    await page.goto(base + "/blog/", { waitUntil: "load" });
+    // ---------- 见山：筛选收成一行，第一屏能看到文章 ----------
+    await page.goto(base + "/notes/", { waitUntil: "load" });
     await page.waitForTimeout(300);
     const feed = await page.evaluate(() => ({
       firstCard: document.querySelector(".writing-card").getBoundingClientRect().top,
@@ -182,7 +182,7 @@ await wide.evaluate(() => window.scrollTo({ top: 2000, behavior: "instant" }));
 await wide.waitForTimeout(300);
 assert.equal(await wide.locator("#post-dock").isVisible(), false, "desktop keeps the rail instead of the dock");
 assert.equal(await wide.locator("#post-tree").isVisible(), true);
-await wide.goto(base + "/blog/", { waitUntil: "load" });
+await wide.goto(base + "/notes/", { waitUntil: "load" });
 assert.equal(await wide.locator(".writing-filter-trigger").isVisible(), false, "desktop keeps the filter sidebar");
 assert.equal(await wide.locator(".writing-layout > .writing-filters").isVisible(), true);
 

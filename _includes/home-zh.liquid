@@ -6,7 +6,7 @@
       {% if page.subtitle %}
         <p class="function-tagline">{{ page.subtitle | escape }}</p>
       {% endif %}
-      <section class="function-introduction" id="introduction" aria-label="项目与工具">{{ content }}</section>
+      <section class="function-introduction" id="introduction" aria-label="栏目">{{ content }}</section>
       {% assign academic = site.data.academic.zh %}
       {% capture external_arrow %}
         <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -39,26 +39,42 @@
       </div>
     </div>
     {% if page.announcements.enabled %}
-      {% assign articles = site.posts | where: 'lang', 'zh' | where: 'kind', 'writing' | sort: 'date' | reverse %}
-      {% assign shown = 0 %}
+      {%- comment -%}
+        首页只列论文札记与见山里的文章，播客留在见山页。每条拼成「日期|链接|栏目|标题」，按日期倒序。
+      {%- endcomment -%}
+      {% assign entries = '' | split: '' %}
+      {% assign posts = site.posts | where: 'lang', 'zh' %}
+      {% for post in posts %}
+        {% if post.published == false or post.private or post.visibility == 'private' or post.visibility == 'unlisted' %}
+          {% continue %}
+        {% endif %}
+        {% if post.kind == 'paper-note' %}
+          {% assign section = '论文札记' %}
+        {% elsif post.kind == 'note' or post.kind == 'writing' %}
+          {% assign section = '见山' %}
+        {% else %}
+          {% continue %}
+        {% endif %}
+        {% capture entry %}{{ post.date | date: '%Y-%m-%d' }}|{{ post.url | relative_url }}|{{ section }}|{{ post.title | escape }}{% endcapture %}
+        {% assign entries = entries | push: entry %}
+      {% endfor %}
+      {% assign entries = entries | sort | reverse %}
       <section class="function-timeline" aria-labelledby="updates-heading">
         <div class="function-timeline-heading">
-          <h2 id="updates-heading">最新文章</h2>
-          <a href="{{ '/blog/' | relative_url }}">全部文章 <span aria-hidden="true">↗</span></a>
+          <h2 id="updates-heading">最近更新</h2>
         </div>
         <ol class="function-events">
-          {% for article in articles %}
-            {% if article.published == false or article.private or article.visibility == 'private' or article.visibility == 'unlisted' %}
-              {% continue %}
-            {% endif %}
-            {% if shown >= page.announcements.limit %}{% break %}{% endif %}
+          {% for entry in entries limit: page.announcements.limit %}
+            {% assign parts = entry | split: '|' %}
             <li class="function-event">
               <h3>
-                <a href="{{ article.url | relative_url }}">{{ article.title | escape }}</a>
+                <a href="{{ parts[1] }}">{{ parts[3] }}</a>
               </h3>
-              <time datetime="{{ article.date | date: '%Y-%m-%d' }}">{{ article.date | date: '%Y-%m-%d' }}</time>
+              <p class="function-event-meta">
+                <span>{{ parts[2] }}</span>
+                <time datetime="{{ parts[0] }}">{{ parts[0] }}</time>
+              </p>
             </li>
-            {% assign shown = shown | plus: 1 %}
           {% endfor %}
         </ol>
       </section>

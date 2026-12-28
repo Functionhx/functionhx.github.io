@@ -11,9 +11,9 @@ layout: default
 {% assign tags = page.tags | join: '' %}
 {% assign post_text = content | strip_html | strip_newlines %}
 {% assign reading_time = post_text | size | divided_by: 500 | plus: 1 %}
-{% assign back_label = '全部文章' %}
+{% assign back_label = '回到见山' %}
 {% assign article_label = '文章' %}
-{% assign back_path = '/blog/' %}
+{% assign back_path = '/notes/' %}
 {% if page.kind == 'note' %}
   {% assign back_label = '回到见山' %}
   {% assign article_label = '见山' %}

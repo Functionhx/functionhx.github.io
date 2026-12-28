@@ -248,6 +248,22 @@ html:not(.js) .writing-layout:has(.writing-filters[hidden]) {
   font-variant-numeric: tabular-nums;
 }
 
+/* 见山：文章与播客分组 */
+.writing-group + .writing-group {
+  margin-top: 44px;
+}
+.writing-group[hidden] {
+  display: none;
+}
+.writing-group-title {
+  margin: 0 0 16px;
+  font-size: 20px;
+  line-height: 1.5;
+}
+.writing-grid--podcast {
+  grid-template-columns: minmax(0, 1fr);
+}
+
 /* 播客卡片：左缩略封面 + 右标题摘要 */
 .writing-card-podcast-row {
   display: flex;

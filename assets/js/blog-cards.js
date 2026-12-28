@@ -3,9 +3,10 @@
 
   // 博客页的筛选与排序：只在当前页的卡片里筛，不发请求。没有脚本时侧栏保持隐藏，卡片照常显示。
   const filters = document.querySelector(".writing-filters");
-  const grid = document.querySelector(".writing-grid");
-  if (!filters || !grid) return;
-  const cards = [...grid.querySelectorAll(".writing-card")];
+  // 见山有「文章」「播客」两组网格：各组内部排序，筛空的一组连组名一起收起。
+  const grids = [...document.querySelectorAll(".writing-grid")];
+  if (!filters || !grids.length) return;
+  const cards = grids.flatMap((grid) => [...grid.querySelectorAll(".writing-card")]);
   const empty = document.querySelector(".writing-empty");
   const state = { category: "", tag: "", sort: "new" };
 
@@ -27,7 +28,10 @@
     const ordered = [...cards].sort((a, b) =>
       state.sort === "new" ? b.dataset.date.localeCompare(a.dataset.date) : a.dataset.date.localeCompare(b.dataset.date)
     );
-    ordered.forEach((card) => grid.append(card));
+    ordered.forEach((card) => card.parentElement.append(card));
+    document.querySelectorAll(".writing-group").forEach((group) => {
+      group.hidden = !group.querySelector(".writing-card:not([hidden])");
+    });
     if (empty && cards.length) empty.hidden = shown > 0;
     press("data-writing-category", state.category);
     press("data-writing-tag", state.tag);
