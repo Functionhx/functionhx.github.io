@@ -1,6 +1,6 @@
 {%- comment -%}
-  文章卡片（书房/编辑部排版式）：分类与日期 · 标题 · 摘要预览 · 标签与阅读时长。
-  仅在文章自身显式提供 post.cover 实拍/图表封面时渲染图片区，不再填充通用简笔画色块。
+  目录里的一条文章：左边日期与分类 · 中间标题、摘要、标签 · 右边阅读时长（手机上叠成一列）。
+  文章写了 cover（实拍或图表）时，标题右侧显示缩略图；没有就不占位，不填充通用图。手机上不显示缩略图。
   博客、论文札记、见山（writing-feed.liquid）与日志页共用；样式在 blog-feed.css。
 {%- endcomment -%}
 {% assign post = include.post %}
@@ -15,16 +15,6 @@
 {% assign post_text = post.content | strip_html | strip_newlines %}
 {% assign read_time = post_text | size | divided_by: 500 | plus: 1 %}
 {% assign post_category = post.categories.first %}
-{% case post.kind %}
-  {% when 'paper-note' -%}
-    {%- assign kind_label = '论文札记' %}
-  {% when 'note' -%}
-    {%- assign kind_label = '见山' %}
-  {% when 'log' -%}
-    {%- assign kind_label = '日志' %}
-  {% else -%}
-    {%- assign kind_label = '文章' %}
-{% endcase %}
 {% assign excerpt_text = post.description | default: post_text | strip_html | strip_newlines | truncate: 120 %}
 <article
   class="writing-card"
@@ -39,31 +29,39 @@
       target="_blank" rel="noopener noreferrer"
     {% endif %}
   >
-    {% if post.cover %}
-      <div class="writing-card-cover">
-        <img src="{{ post.cover | relative_url }}" alt="" loading="lazy" decoding="async">
-      </div>
-    {% endif %}
     <div class="writing-card-body">
       <div class="writing-card-head">
-        <span class="writing-card-kind">{{ post_category | default: kind_label | escape }}</span>
         <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%Y-%m-%d' }}</time>
+        {% if post_category %}
+          <span class="writing-card-kind">{{ post_category | escape }}</span>
+        {% endif %}
       </div>
-      <h3>
-        {{- post.title | escape -}}
-        {% if external_article -%}
-          <span class="sr-only">（在新窗口打开外部文章）</span>
-        {%- endif %}
-      </h3>
-      {% if excerpt_text != blank %}
-        <p class="writing-card-excerpt">{{ excerpt_text | escape }}</p>
-      {% endif %}
+      <div class="writing-card-row">
+        {% if post.cover %}
+          <div class="writing-card-thumb writing-card-thumb--cover">
+            <img src="{{ post.cover | relative_url }}" alt="" loading="lazy" decoding="async">
+          </div>
+        {% endif %}
+        <div class="writing-card-copy">
+          <h3>
+            {{- post.title | escape -}}
+            {% if external_article -%}
+              <span class="sr-only">（在新窗口打开外部文章）</span>
+            {%- endif %}
+          </h3>
+          {% if excerpt_text != blank %}
+            <p class="writing-card-excerpt">{{ excerpt_text | escape }}</p>
+          {% endif %}
+        </div>
+      </div>
       <div class="writing-card-footer">
-        <span class="writing-card-tags">
-          {% for tag in post.tags limit: 3 %}
-            <span class="writing-card-tag">#{{ tag | escape }}</span>
-          {% endfor %}
-        </span>
+        {% if post.tags.size > 0 %}
+          <span class="writing-card-tags">
+            {% for tag in post.tags limit: 3 %}
+              <span class="writing-card-tag">{{ tag | escape }}</span>
+            {% endfor %}
+          </span>
+        {% endif %}
         <span class="writing-card-readtime">约 {{ read_time }} 分钟</span>
       </div>
     </div>

@@ -39,22 +39,6 @@
   color: var(--global-theme-color);
   text-decoration-color: currentColor;
 }
-.function-interest {
-  margin: 0;
-  color: var(--global-text-color-light);
-  font-size: 15px;
-  line-height: 1.75;
-}
-.function-interest a {
-  color: var(--global-text-color);
-  text-decoration: underline;
-  text-decoration-color: var(--global-divider-color);
-  text-decoration-thickness: 1px;
-  transition: text-decoration-color 160ms ease;
-}
-.function-interest a:hover {
-  text-decoration-color: currentColor;
-}
 .function-contact-links {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -99,6 +83,17 @@
   color: var(--global-text-color);
   font: 600 15px/1.5 var(--site-font-family);
   letter-spacing: 0;
+}
+.function-timeline-links {
+  display: flex;
+  gap: 16px;
+  font-size: 13.5px;
+}
+.function-timeline-links a {
+  color: var(--global-text-color-light);
+}
+.function-timeline-links a:hover {
+  color: var(--global-theme-color);
 }
 .function-events {
   margin: 0;
@@ -272,13 +267,6 @@ html[lang="zh-CN"][data-theme="dark"] .function-usage {
   margin-left: 4px;
   color: var(--usage-strong);
   font-variant-numeric: tabular-nums;
-}
-.usage-footer a {
-  color: var(--usage-soft);
-  white-space: nowrap;
-}
-.usage-footer a:hover {
-  color: var(--global-theme-color);
 }
 .usage-heatmap-header {
   display: flex;
@@ -752,7 +740,6 @@ html[data-published-training-card-visible="false"] [data-training-card] {
 }
 @media (prefers-reduced-motion: reduce) {
   .usage-cell,
-  .function-interest a,
   .function-bio a {
     transition: none;
   }

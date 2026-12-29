@@ -1,7 +1,7 @@
 (function initializeBlogCards() {
   "use strict";
 
-  // 博客页的筛选与排序：只在当前页的卡片里筛，不发请求。没有脚本时侧栏保持隐藏，卡片照常显示。
+  // 博客页的筛选与排序：只在当前页的卡片里筛，不发请求。没有脚本时筛选保持隐藏，文章照常显示。
   const filters = document.querySelector(".writing-filters");
   // 见山有「文章」「播客」两组网格：各组内部排序，筛空的一组连组名一起收起。
   const grids = [...document.querySelectorAll(".writing-grid")];
@@ -56,7 +56,7 @@
     });
   });
 
-  // 手机上把侧栏搬进底部面板，宽屏再搬回来；按钮上写着当前的排序和筛选。
+  // 手机上把筛选搬进底部面板，宽屏再搬回来；按钮上写着当前的排序和筛选。
   const layout = filters.parentElement;
   const trigger = document.querySelector(".writing-filter-trigger");
   const sheet = document.getElementById("writing-filter-sheet");
@@ -71,9 +71,6 @@
     if (narrow.matches) {
       if (filters.parentElement !== sheet) {
         sheet.append(filters);
-        filters.querySelectorAll("details").forEach((details) => {
-          details.open = true;
-        });
       }
       trigger.hidden = false;
     } else {
@@ -81,9 +78,6 @@
       if (filters.parentElement !== layout) {
         trigger.after(sheet);
         sheet.after(filters);
-        filters.querySelectorAll("details").forEach((details) => {
-          details.open = details.hasAttribute("data-open-on-wide");
-        });
       }
       trigger.hidden = true;
     }

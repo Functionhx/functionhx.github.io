@@ -1,4 +1,4 @@
-/* 博客、论文札记、见山与日志：紧凑页头 + 左侧筛选 + 重内容与排版的编辑部文章卡片。 */
+/* 博客、论文札记、见山与日志：紧凑页头 + 一行筛选 + 用细线分隔的单列目录。 */
 .writing-page {
   padding: 4px 0 40px;
 }
@@ -51,253 +51,210 @@
   }
 }
 
-/* 下半部分：左侧筛选，右侧卡片 */
-.writing-layout {
-  display: grid;
-  grid-template-columns: 210px minmax(0, 1fr);
-  gap: clamp(28px, 4.5vw, 64px);
-  align-items: start;
-  padding-top: 34px;
-}
+/* 筛选：标题下的一行文字标签，左边分类、右边排序 */
 html.js .writing-filters[hidden] {
-  display: block;
-}
-html:not(.js) .writing-layout:has(.writing-filters[hidden]) {
-  grid-template-columns: minmax(0, 1fr);
+  display: flex;
 }
 .writing-filters {
-  position: sticky;
-  top: 96px;
-}
-.writing-filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 40px;
+  padding: 18px 0;
   border-bottom: 1px solid var(--global-divider-color);
 }
-.writing-filter summary {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 15px 0;
-  color: var(--global-text-color);
-  font-size: 14px;
-  font-weight: 500;
-  list-style: none;
-  cursor: pointer;
-}
-.writing-filter summary::-webkit-details-marker {
+html:not(.js) .writing-filters[hidden] {
   display: none;
 }
-.writing-filter summary::after {
-  content: "";
-  width: 7px;
-  height: 7px;
-  margin-right: 4px;
-  border-right: 1.5px solid currentColor;
-  border-bottom: 1.5px solid currentColor;
-  transform: translateY(-2px) rotate(45deg);
-  transition: transform 160ms ease;
+.writing-filter--sort {
+  margin-left: auto;
 }
-.writing-filter[open] summary::after {
-  transform: translateY(2px) rotate(-135deg);
+.writing-filter--tags {
+  flex-basis: 100%;
+  order: 1;
+}
+.writing-filter-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
 }
 .writing-filter-options {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
-  padding: 0 0 16px;
+  gap: 4px 22px;
 }
 .writing-filter-options button {
-  padding: 5px 11px;
-  border: 1px solid var(--global-divider-color);
-  border-radius: 6px;
+  padding: 4px 0;
+  border: 0;
   background: transparent;
   color: var(--global-text-color-light);
-  font-size: 13px;
-  line-height: 1.4;
+  font-size: 14px;
+  line-height: 1.5;
   cursor: pointer;
-  transition:
-    background-color 140ms ease,
-    color 140ms ease,
-    border-color 140ms ease;
+  transition: color 140ms ease;
 }
 .writing-filter-options button:hover {
-  border-color: var(--global-text-color-light);
   color: var(--global-text-color);
 }
 .writing-filter-options button[aria-pressed="true"] {
-  border-color: var(--function-ink);
-  background: var(--function-ink);
-  color: var(--global-bg-color);
+  color: var(--global-text-color);
+  font-weight: 600;
+}
+.writing-filter-options button:focus-visible {
+  outline: 2px solid var(--global-theme-color);
+  outline-offset: 4px;
 }
 
-.writing-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-  gap: 18px;
-}
-.writing-grid--lane {
-  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-  margin-top: 28px;
-}
+/* 目录：一篇一行，左边日期与分类，中间正文，右边阅读时长 */
 .writing-card[hidden] {
   display: none;
 }
+.writing-card {
+  border-bottom: 1px solid var(--global-divider-color);
+}
 .writing-card-link {
-  display: flex;
-  flex-direction: column;
-  height: 100%;
-  overflow: hidden;
-  border: 1px solid var(--global-divider-color);
-  border-radius: 10px;
-  background: var(--global-card-bg-color);
+  display: block;
   color: var(--global-text-color) !important;
   text-decoration: none !important;
-  transition:
-    border-color 160ms ease,
-    background-color 160ms ease;
 }
-@media (hover: hover) and (pointer: fine) {
-  .writing-card-link:hover {
-    border-color: color-mix(in srgb, var(--global-text-color) 32%, var(--global-divider-color));
-    background: color-mix(in srgb, var(--function-wash) 45%, var(--global-card-bg-color));
-  }
-}
-.writing-card-cover {
-  aspect-ratio: 16 / 9;
-  overflow: hidden;
-  border-bottom: 1px solid var(--global-divider-color);
-  background: var(--function-wash);
-}
-.writing-card-cover img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+.writing-card-link:focus-visible {
+  outline: 2px solid var(--global-theme-color);
+  outline-offset: 4px;
 }
 .writing-card-body {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  padding: 22px 24px 20px;
+  display: grid;
+  grid-template-columns: 160px minmax(0, 720px) minmax(96px, 1fr);
+  column-gap: 40px;
+  padding: 36px 0;
+}
+.writing-card-body > * {
+  grid-column: 2;
 }
 .writing-card-head {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  margin-bottom: 10px;
-  font-size: 12.5px;
-  line-height: 1.4;
-}
-.writing-card-kind {
-  display: inline-flex;
-  align-items: center;
-  padding: 2px 8px;
-  border-radius: 5px;
-  background: var(--function-wash);
-  color: var(--global-text-color);
-  font-weight: 500;
+  flex-direction: column;
+  grid-row: 1 / span 3;
+  grid-column: 1;
+  gap: 4px;
+  padding-top: 7px;
+  color: var(--global-text-color-light);
+  font-size: 13.5px;
+  line-height: 1.6;
 }
 .writing-card-head time {
-  color: var(--global-text-color-light);
   font-variant-numeric: tabular-nums;
 }
+.writing-card-kind {
+  color: var(--global-text-color);
+}
 .writing-card-body h3 {
-  margin: 0 0 10px;
+  margin: 0;
   font-family: var(--function-serif);
-  font-size: 20.5px;
+  font-size: 25px;
   font-weight: 500;
-  line-height: 1.42;
+  line-height: 1.45;
   letter-spacing: -0.01em;
   text-wrap: pretty;
+  transition: color 160ms ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  .writing-card-link:hover h3 {
+    color: var(--global-theme-color);
+  }
 }
 .writing-card-excerpt {
   display: -webkit-box;
-  margin: 0 0 18px;
+  margin: 12px 0 0;
   overflow: hidden;
   color: var(--global-text-color-light);
-  font-size: 14px;
-  line-height: 1.7;
+  font-size: 15px;
+  line-height: 1.8;
+  text-wrap: pretty;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 3;
 }
 .writing-card-footer {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  margin-top: auto;
-  padding-top: 14px;
-  border-top: 1px solid var(--global-divider-color);
+  display: contents;
   color: var(--global-text-color-light);
-  font-size: 12.5px;
-  line-height: 1.4;
+  font-size: 13px;
+  line-height: 1.6;
 }
 .writing-card-tags {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
-  min-width: 0;
-  overflow: hidden;
+  grid-column: 2;
+  gap: 2px 16px;
+  margin-top: 14px;
+  color: var(--global-text-color-light);
 }
 .writing-card-tag {
   color: var(--global-text-color-light);
-  white-space: nowrap;
 }
 .writing-card-readtime {
-  flex: none;
+  grid-row: 1;
+  grid-column: 3;
+  padding-top: 7px;
+  color: var(--global-text-color-light);
+  font-size: 13.5px;
   font-variant-numeric: tabular-nums;
+  text-align: right;
 }
 
-/* 见山：文章与播客分组 */
+/* 见山：播客单独一组，排在文章后面 */
 .writing-group + .writing-group {
-  margin-top: 44px;
+  margin-top: 64px;
 }
 .writing-group[hidden] {
   display: none;
 }
 .writing-group-title {
-  margin: 0 0 16px;
-  font-size: 20px;
+  margin: 0;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--global-divider-color);
+  font-family: var(--site-font-family);
+  font-size: 15px;
+  font-weight: 600;
   line-height: 1.5;
+  letter-spacing: 0;
 }
-.writing-grid--podcast {
-  grid-template-columns: minmax(0, 1fr);
-}
-
-/* 播客卡片：左缩略封面 + 右标题摘要 */
-.writing-card-podcast-row {
+.writing-card-row {
   display: flex;
+  flex-direction: row-reverse;
   align-items: flex-start;
-  gap: 16px;
-  margin-bottom: 16px;
+  gap: 32px;
 }
-.writing-card-podcast-thumb {
-  flex: 0 0 68px;
-  width: 68px;
+.writing-card-thumb {
+  flex: 0 0 96px;
   overflow: hidden;
-  border: 1px solid var(--global-divider-color);
   border-radius: 6px;
   background: var(--function-wash);
 }
-.writing-card-podcast-thumb img {
+.writing-card-thumb img {
   display: block;
   width: 100%;
   height: auto;
+}
+.writing-card-thumb--cover {
+  flex-basis: 176px;
+  aspect-ratio: 16 / 9;
+}
+.writing-card-thumb.writing-card-thumb--cover img {
+  height: 100%;
   object-fit: cover;
 }
-.writing-card-podcast-copy {
+.writing-card-copy {
   flex: 1;
   min-width: 0;
 }
-.writing-card-podcast-copy .writing-card-excerpt {
-  margin-bottom: 6px;
-  -webkit-line-clamp: 2;
-}
 .writing-card-credit {
   display: block;
+  margin-top: 12px;
   color: var(--global-text-color-light);
-  font-size: 12px;
-  line-height: 1.4;
+  font-size: 12.5px;
+  line-height: 1.5;
 }
 
 .writing-empty {
@@ -306,17 +263,14 @@ html:not(.js) .writing-layout:has(.writing-filters[hidden]) {
   color: var(--global-text-color-light);
   text-align: center;
 }
-.writing-grid--lane .writing-empty {
-  grid-column: 1 / -1;
-}
 .writing-empty[hidden] {
   display: none;
 }
 
 @media (max-width: 991.98px) {
-  .writing-layout {
-    grid-template-columns: 184px minmax(0, 1fr);
-    gap: 28px;
+  .writing-card-body {
+    grid-template-columns: 104px minmax(0, 1fr) auto;
+    column-gap: 28px;
   }
 }
 
@@ -353,23 +307,52 @@ html:not(.js) .writing-layout:has(.writing-filters[hidden]) {
     scroll-snap-align: start;
     white-space: nowrap;
   }
-  .writing-layout {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 16px;
-    padding-top: 16px;
-  }
-  .writing-filters {
-    position: static;
-  }
-  .writing-grid {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 14px;
-  }
   .writing-card-body {
-    padding: 18px 18px 16px;
+    display: block;
+    padding: 24px 0;
+  }
+  .writing-card-head {
+    flex-direction: row;
+    gap: 12px;
+    margin-bottom: 8px;
+    padding: 0;
+    font-size: 13px;
   }
   .writing-card-body h3 {
-    font-size: 19px;
+    font-size: 20px;
+  }
+  .writing-card-excerpt {
+    margin-top: 8px;
+    font-size: 14.5px;
+    line-height: 1.75;
+  }
+  .writing-card-footer {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+    margin-top: 12px;
+  }
+  .writing-card-tags {
+    margin: 0;
+  }
+  .writing-card-readtime {
+    flex: none;
+    margin-left: auto;
+    padding: 0;
+    font-size: 13px;
+  }
+  .writing-card-row {
+    gap: 18px;
+  }
+  .writing-card-thumb {
+    flex-basis: 72px;
+  }
+  .writing-card-thumb--cover {
+    display: none;
+  }
+  .writing-group + .writing-group {
+    margin-top: 44px;
   }
 
   html.js .writing-layout > .writing-filters {
@@ -457,24 +440,37 @@ html:not(.js) .writing-layout:has(.writing-filters[hidden]) {
     padding: 0 10px;
   }
   .writing-filter-sheet .writing-filters {
+    display: block;
+    padding: 0;
+    border: 0;
+  }
+  .writing-filter-sheet .writing-filter + .writing-filter {
+    border-top: 1px solid var(--global-divider-color);
+  }
+  .writing-filter-sheet .writing-filter {
+    padding-bottom: 16px;
+  }
+  .writing-filter-sheet .writing-filter-label {
     position: static;
-  }
-  .writing-filter-sheet .writing-filter:last-child {
-    border-bottom: 0;
-  }
-  .writing-filter-sheet .writing-filter summary {
+    width: auto;
+    height: auto;
+    margin: 0;
+    padding: 14px 0 10px;
+    clip-path: none;
     color: var(--global-text-color-light);
     font-size: 13px;
-    padding: 16px 0 10px;
-    pointer-events: none;
   }
-  .writing-filter-sheet .writing-filter summary::after {
-    content: none;
+  .writing-filter-sheet .writing-filter-options {
+    gap: 8px;
   }
   .writing-filter-sheet .writing-filter-options button {
-    font-size: 14px;
     min-height: 40px;
     padding: 8px 14px;
+    border: 1px solid var(--global-divider-color);
+    border-radius: 6px;
+  }
+  .writing-filter-sheet .writing-filter-options button[aria-pressed="true"] {
+    border-color: var(--global-text-color);
   }
 }
 @keyframes writing-sheet-up {
@@ -485,8 +481,8 @@ html:not(.js) .writing-layout:has(.writing-filters[hidden]) {
 
 @media (prefers-reduced-motion: reduce) {
   .writing-topics a span,
-  .writing-card-link,
-  .writing-filter summary::after {
+  .writing-card-body h3,
+  .writing-filter-options button {
     transition: none;
   }
   .writing-filter-sheet[open] {

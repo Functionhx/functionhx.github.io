@@ -1,5 +1,6 @@
 {%- comment -%}
-  博客、论文札记、见山共用的栏目页（书房式）：紧凑页头 + 左侧筛选（排序 / 分类 / 标签）+ 卡片网格。
+  博客、论文札记、见山共用的栏目页（目录式）：紧凑页头 + 一行筛选 + 单列文章目录。
+  内容少于 4 条时不出现筛选；文章满 10 篇才出现标签筛选。
   页面 front matter：
     feed_kinds     要列出的文章 kind，例如 [writing]、[paper-note]、[note]
     feed_podcasts  可选，单独成组排在文章后面的播客（_data/listen/<slug>.yml），卡片指向 /notes/podcast/
@@ -18,9 +19,6 @@
 {% assign item_count = postlist.size | plus: podcast_slugs.size %}
 {% assign writing_categories = '' %}
 {% assign writing_tags = '' %}
-{% if podcast_slugs.size > 0 %}
-  {% assign writing_categories = '播客|' %}
-{% endif %}
 {% for post in postlist %}
   {% for category in post.categories %}
     {% unless writing_categories contains category %}
@@ -33,6 +31,9 @@
     {% endunless %}
   {% endfor %}
 {% endfor %}
+{% if podcast_slugs.size > 0 %}
+  {% assign writing_categories = writing_categories | append: '播客|' %}
+{% endif %}
 {% assign writing_categories = writing_categories | split: '|' %}
 {% assign writing_tags = writing_tags | split: '|' %}
 
@@ -45,78 +46,69 @@
   </header>
 
   <div class="writing-layout">
-    {%- comment -%}
-      手机上（≤760px）三组筛选收成一行「筛选」按钮，点开从底部升起（blog-cards.js 把侧栏搬进面板）；
-      这样第一屏就能看到文章。按钮在有脚本时从第一帧就占好位置，没有脚本时不出现。
-    {%- endcomment -%}
-    <button
-      type="button"
-      class="writing-filter-trigger"
-      aria-haspopup="dialog"
-      aria-controls="writing-filter-sheet"
-      hidden
-    >
-      <span>筛选</span>
-      <span class="writing-filter-trigger__state" data-writing-summary>最新在前</span>
-    </button>
-    <dialog class="writing-filter-sheet" id="writing-filter-sheet" aria-labelledby="writing-filter-sheet-title">
-      <div class="writing-filter-sheet__head">
-        <h2 id="writing-filter-sheet-title">筛选</h2>
-        <button type="button" data-writing-sheet-close>完成</button>
-      </div>
-    </dialog>
-    <aside class="writing-filters" aria-label="筛选文章" hidden>
-      <details class="writing-filter" data-open-on-wide>
-        <summary>排序</summary>
-        <div class="writing-filter-options" role="radiogroup" aria-label="排序">
-          <button type="button" data-writing-sort="new" aria-pressed="true">最新在前</button>
-          <button type="button" data-writing-sort="old" aria-pressed="false">最早在前</button>
+    {% if item_count >= 4 %}
+      {%- comment -%}
+        手机上（≤760px）三组筛选收成一行「筛选」按钮，点开从底部升起（blog-cards.js 把筛选搬进面板）；
+        这样第一屏就能看到文章。按钮在有脚本时从第一帧就占好位置，没有脚本时不出现。
+      {%- endcomment -%}
+      <button
+        type="button"
+        class="writing-filter-trigger"
+        aria-haspopup="dialog"
+        aria-controls="writing-filter-sheet"
+        hidden
+      >
+        <span>筛选</span>
+        <span class="writing-filter-trigger__state" data-writing-summary>最新在前</span>
+      </button>
+      <dialog class="writing-filter-sheet" id="writing-filter-sheet" aria-labelledby="writing-filter-sheet-title">
+        <div class="writing-filter-sheet__head">
+          <h2 id="writing-filter-sheet-title">筛选</h2>
+          <button type="button" data-writing-sheet-close>完成</button>
         </div>
-      </details>
-      {% if writing_categories.size > 0 %}
-        <details class="writing-filter" data-open-on-wide>
-          <summary>分类</summary>
-          <div class="writing-filter-options">
-            <button type="button" data-writing-category="" aria-pressed="true">全部</button>
-            {% for category in writing_categories %}
-              <button type="button" data-writing-category="{{ category | escape }}" aria-pressed="false">
-                {{- category | escape -}}
-              </button>
-            {% endfor %}
+      </dialog>
+      <aside class="writing-filters" aria-label="筛选文章" hidden>
+        {% if writing_categories.size > 0 %}
+          <div class="writing-filter">
+            <p class="writing-filter-label">分类</p>
+            <div class="writing-filter-options" role="group" aria-label="分类">
+              <button type="button" data-writing-category="" aria-pressed="true">全部</button>
+              {% for category in writing_categories %}
+                <button type="button" data-writing-category="{{ category | escape }}" aria-pressed="false">
+                  {{- category | escape -}}
+                </button>
+              {% endfor %}
+            </div>
           </div>
-        </details>
-      {% endif %}
-      {% if writing_tags.size > 0 %}
-        <details class="writing-filter">
-          <summary>标签</summary>
-          <div class="writing-filter-options">
-            <button type="button" data-writing-tag="" aria-pressed="true">全部</button>
-            {% for tag in writing_tags %}
-              <button type="button" data-writing-tag="{{ tag | escape }}" aria-pressed="false">{{ tag | escape }}</button>
-            {% endfor %}
+        {% endif %}
+        {% if writing_tags.size > 0 and postlist.size >= 10 %}
+          <div class="writing-filter writing-filter--tags">
+            <p class="writing-filter-label">标签</p>
+            <div class="writing-filter-options" role="group" aria-label="标签">
+              <button type="button" data-writing-tag="" aria-pressed="true">全部</button>
+              {% for tag in writing_tags %}
+                <button type="button" data-writing-tag="{{ tag | escape }}" aria-pressed="false">{{ tag | escape }}</button>
+              {% endfor %}
+            </div>
           </div>
-        </details>
-      {% endif %}
-    </aside>
-    {%- comment -%}
-      窄屏上筛选默认收起（HTML 里就是收起的），免得把文章挤到第二屏；宽屏在第一帧之前同步展开。
-      不在 blog-cards.js 里改：那时页面已经画出来，窄屏上收起会把整列文章往上拽（CLS）。
-    {%- endcomment -%}
-    <script>
-      if (!window.matchMedia('(max-width: 760px)').matches) {
-        document.querySelectorAll('.writing-filters details[data-open-on-wide]').forEach((details) => {
-          details.open = true;
-        });
-      }
-    </script>
+        {% endif %}
+        <div class="writing-filter writing-filter--sort">
+          <p class="writing-filter-label">排序</p>
+          <div class="writing-filter-options" role="group" aria-label="排序">
+            <button type="button" data-writing-sort="new" aria-pressed="true">最新在前</button>
+            <button type="button" data-writing-sort="old" aria-pressed="false">最早在前</button>
+          </div>
+        </div>
+      </aside>
+    {% endif %}
 
     <section class="writing-feed" id="writing-grid" aria-labelledby="writing-feed-title">
       <h2 id="writing-feed-title" class="sr-only">{{ page.blog_name | default: page.title }}的全部内容</h2>
-      {%- comment -%} 文章与播客各成一组，不混排；栏目里只有文章时不显示组名。 {%- endcomment -%}
+      {%- comment -%} 文章与播客各成一组，不混排；文章紧接页头，组名只给读屏软件。 {%- endcomment -%}
       {% if postlist.size > 0 %}
         <div class="writing-group">
           {% if podcast_slugs.size > 0 %}
-            <h2 class="writing-group-title">文章</h2>
+            <h2 class="sr-only">文章</h2>
           {% endif %}
           <div class="writing-grid">
             {% for post in postlist %}

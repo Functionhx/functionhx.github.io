@@ -12,7 +12,7 @@ locale: zh
 translation_key: post-coding-illusion-embodied-ai
 kind: writing
 tags: [具身智能, 智能爆炸, 自动驾驶]
-categories: [观点]
+categories: [具身智能]
 related_posts: false
 ---
 

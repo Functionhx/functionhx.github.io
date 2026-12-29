@@ -6,7 +6,10 @@
       {% if page.subtitle %}
         <p class="function-tagline">{{ page.subtitle | escape }}</p>
       {% endif %}
-      <section class="function-introduction" id="introduction" aria-label="栏目">{{ content }}</section>
+      {% assign introduction = content | strip %}
+      {% if introduction != '' %}
+        <section class="function-introduction" id="introduction" aria-label="简介">{{ content }}</section>
+      {% endif %}
       {% assign academic = site.data.academic.zh %}
       {% capture external_arrow %}
         <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -62,6 +65,10 @@
       <section class="function-timeline" aria-labelledby="updates-heading">
         <div class="function-timeline-heading">
           <h2 id="updates-heading">最近更新</h2>
+          <nav class="function-timeline-links" aria-label="全部文章">
+            <a href="{{ '/paper-notes/' | relative_url }}">论文札记</a>
+            <a href="{{ '/notes/' | relative_url }}">见山</a>
+          </nav>
         </div>
         <ol class="function-events">
           {% for entry in entries limit: page.announcements.limit %}
@@ -111,7 +118,6 @@
     <div class="function-colophon">
       <span>Function</span
       ><span class="function-colophon-links"
-        ><a href="https://github.com/{{ github_user }}">GitHub <span aria-hidden="true">↗</span></a
         ><a href="https://github.com/Functionhx/magic-site-blueprint">本站源码 <span aria-hidden="true">↗</span></a></span
       ><a href="#top">回到顶部 <span aria-hidden="true">↑</span></a>
     </div>

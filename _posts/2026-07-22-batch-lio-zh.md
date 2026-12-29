@@ -12,7 +12,8 @@ locale: zh
 translation_key: post-batch-lio
 kind: writing
 tags: [LIO, 机器人, 开源]
-categories: [技术]
+categories: [算法]
+cover: /assets/img/tools/batch-lio-timing.svg
 related_posts: false
 math: true
 ---

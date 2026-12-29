@@ -175,7 +175,7 @@ for (const scheme of ["light", "dark"]) {
   }
 }
 
-// 宽屏上这些手机部件都不出现，侧栏照旧。
+// 宽屏上这些手机部件都不出现，文章侧栏与行内筛选照旧。
 const wide = await browser.newPage({ viewport: { width: 1280, height: 900 } });
 await wide.goto(base + article, { waitUntil: "load" });
 await wide.evaluate(() => window.scrollTo({ top: 2000, behavior: "instant" }));
@@ -183,7 +183,7 @@ await wide.waitForTimeout(300);
 assert.equal(await wide.locator("#post-dock").isVisible(), false, "desktop keeps the rail instead of the dock");
 assert.equal(await wide.locator("#post-tree").isVisible(), true);
 await wide.goto(base + "/notes/", { waitUntil: "load" });
-assert.equal(await wide.locator(".writing-filter-trigger").isVisible(), false, "desktop keeps the filter sidebar");
+assert.equal(await wide.locator(".writing-filter-trigger").isVisible(), false, "desktop shows the inline filter row instead of the trigger");
 assert.equal(await wide.locator(".writing-layout > .writing-filters").isVisible(), true);
 
 await browser.close();

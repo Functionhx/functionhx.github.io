@@ -12,7 +12,7 @@ locale: zh
 translation_key: post-embodied-ai-control-story
 kind: writing
 tags: [具身智能, 控制, VLA]
-categories: [观点]
+categories: [具身智能]
 related_posts: false
 ---
 

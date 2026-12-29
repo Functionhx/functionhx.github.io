@@ -1,6 +1,6 @@
 {%- comment -%}
-  栏目页卡片网格里的一张播客卡片，与编辑部排版式 writing-card 视觉统一，
-  分类固定为「播客」，可被左侧筛选选中；指向 /notes/podcast/。
+  栏目页目录里的一条播客，与 writing-card 同一种排版，封面放在文字右侧；
+  分类固定为「播客」，可被筛选选中；指向 /notes/podcast/。
 {%- endcomment -%}
 {% assign podcast = site.data.listen[include.series] %}
 {% assign podcast_seconds = 0 %}
@@ -17,12 +17,12 @@
   <a class="writing-card-link" href="{{ '/notes/podcast/' | relative_url }}" title="{{ podcast.summary | escape }}">
     <div class="writing-card-body">
       <div class="writing-card-head">
-        <span class="writing-card-kind">播客镜像</span>
         <time datetime="{{ podcast.added | date_to_xmlschema }}">{{ podcast.added | date: '%Y-%m-%d' }}</time>
+        <span class="writing-card-kind">播客镜像</span>
       </div>
-      <div class="writing-card-podcast-row">
+      <div class="writing-card-row">
         {% if card_cover %}
-          <div class="writing-card-podcast-thumb">
+          <div class="writing-card-thumb">
             <img
               src="{{ card_cover | relative_url }}"
               alt="{% if podcast.card_cover %}{{ podcast.author }}登上《福布斯》封面{% endif %}"
@@ -31,7 +31,7 @@
             >
           </div>
         {% endif %}
-        <div class="writing-card-podcast-copy">
+        <div class="writing-card-copy">
           <h3>{{ podcast.author }}《{{ podcast.title | escape }}》</h3>
           {% if podcast.summary %}
             <p class="writing-card-excerpt">{{ podcast.summary | escape }}</p>
@@ -42,9 +42,6 @@
         </div>
       </div>
       <div class="writing-card-footer">
-        <span class="writing-card-tags">
-          <span class="writing-card-tag">#播客</span>
-        </span>
         <span class="writing-card-readtime">{{ podcast.episodes.size }} 集 · 约 {{ podcast_seconds | divided_by: 3600 }} 小时</span>
       </div>
     </div>
