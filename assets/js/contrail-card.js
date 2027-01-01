@@ -11,6 +11,7 @@
   const scroller = card.querySelector("[data-contrail-heatmap]");
   const grid = card.querySelector("[data-contrail-grid]");
   const tooltip = card.querySelector("[data-contrail-tooltip]");
+  const views = card.querySelector("[data-contrail-views]");
 
   // 与 ActivityHeatmap.jsx 相同的基准：52 周、12px 格子、3px 间距、26px 星期标签列，每周从周日开始。
   // 格子的实际大小由 fitHeatmap 按卡片宽度算；缩到 9px 仍放不下 52 周时才横向滚动。
@@ -92,49 +93,42 @@
     return Math.round(left + (right - left) * (position - lower));
   }
 
-  function buildHeatmap(byDay, today) {
-    const end = parseDay(today);
-    const endWeekStart = addDays(end, -end.getUTCDay());
-    const start = addDays(endWeekStart, -7 * (WEEKS - 1));
-    const totalDays = diffDays(start, end) + 1;
+  // 档位按全部历史统一划分：切换年份时，同一种颜色代表同样的用量，新年头几天也不会忽深忽浅。
+  function createLevels(byDay, lastDay) {
+    const values = [...byDay]
+      .filter(([day, entry]) => day <= lastDay && entry.tokens > 0)
+      .map(([, entry]) => entry.tokens)
+      .sort((a, b) => a - b);
+    const limits = [0.5, 0.75, 0.9].map((q) => quantile(values, q));
+    return (value) => (value > 0 ? 1 + limits.filter((limit) => value > limit).length : 0);
+  }
 
-    const values = [];
-    for (let i = 0; i < totalDays; i += 1) {
-      const tokens = byDay.get(formatDay(addDays(start, i)))?.tokens || 0;
-      if (tokens > 0) values.push(tokens);
-    }
-    values.sort((a, b) => a - b);
-    const t1 = quantile(values, 0.5);
-    const t2 = quantile(values, 0.75);
-    const t3 = quantile(values, 0.9);
-    const levelFor = (value) => {
-      if (!value || value <= 0) return 0;
-      if (value <= t1) return 1;
-      if (value <= t2) return 2;
-      if (value <= t3) return 3;
-      return 4;
-    };
+  // year 为空时是截止 lastDay 的最近 52 周；否则是该年 1 月 1 日到 12 月 31 日，还没到的日子只画空格。
+  function buildHeatmap(byDay, lastDay, levelFor, year) {
+    const end = year ? parseDay(`${year}-12-31`) : parseDay(lastDay);
+    const endWeekStart = addDays(end, -end.getUTCDay());
+    const first = year ? parseDay(`${year}-01-01`) : addDays(endWeekStart, -7 * (WEEKS - 1));
+    const start = addDays(first, -first.getUTCDay());
+    const totalDays = diffDays(start, end) + 1;
 
     const weeks = [];
     for (let w = 0; w < Math.ceil(totalDays / 7); w += 1) {
       const week = [];
       for (let d = 0; d < 7; d += 1) {
         const date = addDays(start, w * 7 + d);
-        if (date.getTime() > end.getTime()) {
+        if (date < first || date > end) {
           week.push(null);
           continue;
         }
         const day = formatDay(date);
         const entry = byDay.get(day);
-        week.push({
-          day,
-          value: entry?.tokens || 0,
-          models: entry?.models || null,
-          level: levelFor(entry?.tokens || 0),
-        });
+        const pending = day > lastDay;
+        const value = pending ? 0 : entry?.tokens || 0;
+        week.push({ day, value, pending, models: entry?.models || null, level: levelFor(value) });
       }
       weeks.push(week);
     }
+    const focusWeek = Math.min(Math.max(Math.floor(diffDays(start, parseDay(lastDay)) / 7), 0), weeks.length - 1);
 
     // buildMonthMarkers：最近 12 个月的 1 号落在哪一周，就把月份标在那一列。
     const markers = [];
@@ -146,7 +140,7 @@
       used.add(index);
       markers.push({ label: MONTH_LABELS[month.getUTCMonth()], index });
     }
-    return { weeks, markers };
+    return { weeks, markers, focusWeek };
   }
 
   function element(tag, className, text) {
@@ -156,7 +150,7 @@
     return node;
   }
 
-  function renderHeatmap({ weeks, markers }) {
+  function renderHeatmap({ weeks, markers, focusWeek }) {
     const months = element("div", "usage-heatmap-months");
     months.append(element("span"));
     for (const marker of markers) {
@@ -174,8 +168,17 @@
     const cells = element("div", "usage-heatmap-cells");
     weeks.forEach((week) =>
       week.forEach((cell) => {
-        if (!cell) return;
+        // 年初第一周缺的几天要占位，否则后面的格子会整体错行。
+        if (!cell) {
+          cells.append(element("span"));
+          return;
+        }
         const node = element("span", "usage-cell");
+        if (cell.pending) {
+          node.dataset.pending = "";
+          cells.append(node);
+          return;
+        }
         node.dataset.level = String(cell.level);
         node.addEventListener("mouseenter", () => showTooltip(node, cell));
         node.addEventListener("mouseleave", hideTooltip);
@@ -185,16 +188,22 @@
     body.append(days, cells);
     grid.replaceChildren(months, body);
 
-    fitHeatmap(weeks.length);
-    scroller.addEventListener("scroll", syncMonths, { passive: true });
-    if ("ResizeObserver" in window) new ResizeObserver(() => fitHeatmap(weeks.length)).observe(scroller);
+    weekCount = weeks.length;
+    fittedWidth = 0;
+    fitHeatmap();
+    // 窄屏放不下一整年时，停在最近有数据的那几周。
+    scroller.scrollLeft = Math.max(0, (focusWeek + 1 - visibleWeeks) * step);
+    syncMonths();
   }
 
   let step = CELL_SIZE + CELL_GAP;
   let fittedWidth = 0;
+  let weekCount = WEEKS;
+  let visibleWeeks = WEEKS;
 
   // 让可见区域正好是整数列：余下的零头并进星期标签列，左右两侧都不会露出半个格子。
-  function fitHeatmap(count) {
+  function fitHeatmap() {
+    const count = weekCount;
     const width = scroller.clientWidth;
     if (!width || width === fittedWidth) return;
     // 第一次、以及原本停在最右时，都停在最近几周（与 Contrail 一样）；否则留在正在看的那一周。
@@ -206,6 +215,7 @@
     const ratio = window.devicePixelRatio >= 2 ? 2 : 1;
     const sizeFor = (columns) => Math.floor(((width - LABEL_WIDTH) / columns - CELL_GAP) * ratio) / ratio;
     const visible = sizeFor(count) >= MIN_CELL_SIZE ? count : Math.max(1, Math.floor((width - LABEL_WIDTH) / (CELL_SIZE + CELL_GAP)));
+    visibleWeeks = visible;
     const size = sizeFor(visible);
     step = size + CELL_GAP;
     const labelWidth = width - visible * step;
@@ -278,19 +288,47 @@
   function render(byDay) {
     // 各机器每天发布一次，当天的用量要到第二天才完整：热力图和「近 30 天」都截止到昨天。
     const today = formatDay(addDays(parseDay(todayKey()), -1));
-    let total = 0;
-    let last30d = 0;
-    const from30d = formatDay(addDays(parseDay(today), -29));
-    for (const [day, entry] of byDay) {
-      if (day > today) continue;
-      total += entry.tokens;
-      if (day >= from30d && day <= today) last30d += entry.tokens;
-    }
-    setField("last-30d", formatCompact(last30d));
-    setField("total", formatCompact(total));
+    const sumBetween = (from, to) => {
+      let sum = 0;
+      for (const [day, entry] of byDay) if (day >= from && day <= to) sum += entry.tokens;
+      return sum;
+    };
+    setField("total", formatCompact(sumBetween("", today)));
     const started = [...byDay.keys()].filter((day) => byDay.get(day).tokens > 0).sort()[0];
     if (started) setField("started", started);
-    renderHeatmap(buildHeatmap(byDay, today));
+
+    const levelFor = createLevels(byDay, today);
+    const last30d = sumBetween(formatDay(addDays(parseDay(today), -29)), today);
+    const showView = (year) => {
+      hideTooltip();
+      const amount = year ? sumBetween(`${year}-01-01`, today < `${year}-12-31` ? today : `${year}-12-31`) : last30d;
+      setField("heading", year ? `${year} 年活跃记录` : `过去 ${WEEKS} 周活跃记录`);
+      setField("period-label", year ? `${year} 年` : "近 30 天");
+      setField("period", formatCompact(amount));
+      setField("status", year && !amount ? `${year} 年还没有记录，当天的用量要到次日才显示。` : "");
+      renderHeatmap(buildHeatmap(byDay, today, levelFor, year));
+    };
+
+    // 年份从北京时间的今年排到最早有记录的那年，每年元旦自动多出一个。
+    const thisYear = Number(todayKey().slice(0, 4));
+    const firstYear = started ? Number(started.slice(0, 4)) : thisYear;
+    const years = [null];
+    for (let year = thisYear; year >= firstYear; year -= 1) years.push(year);
+    const buttons = years.map((year) => {
+      const button = element("button", "", year ? String(year) : "过去一年");
+      button.type = "button";
+      button.setAttribute("aria-pressed", String(!year));
+      button.addEventListener("click", () => {
+        buttons.forEach((other) => other.setAttribute("aria-pressed", String(other === button)));
+        showView(year);
+      });
+      return button;
+    });
+    views?.replaceChildren(...buttons);
+
+    showView(null);
+    scroller.addEventListener("scroll", syncMonths, { passive: true });
+    if ("ResizeObserver" in window) new ResizeObserver(fitHeatmap).observe(scroller);
     card.setAttribute("data-contrail-state", "ready");
   }
 

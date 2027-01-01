@@ -272,6 +272,8 @@ html[lang="zh-CN"][data-theme="dark"] .function-usage {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 12px;
   margin-bottom: 14px;
 }
 .usage-heatmap-header h3 {
@@ -282,10 +284,34 @@ html[lang="zh-CN"][data-theme="dark"] .function-usage {
   font-weight: 500;
   line-height: 1.4;
 }
-.usage-heatmap-header span {
+.usage-views {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.usage-views button {
+  padding: 3px 9px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
   color: var(--usage-muted);
-  font-size: 12px;
+  font: inherit;
+  font-size: 12.5px;
   line-height: 1.4;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+.usage-views button:hover {
+  color: var(--usage-strong);
+}
+.usage-views button[aria-pressed="true"] {
+  background: var(--usage-tile-bg);
+  color: var(--usage-strong);
+  font-weight: 500;
+}
+.usage-views button:focus-visible {
+  outline: 2px solid var(--global-theme-color);
+  outline-offset: 1px;
 }
 .usage-heatmap-scroll {
   overflow-x: auto;
@@ -348,6 +374,11 @@ html[lang="zh-CN"][data-theme="dark"] .function-usage {
     transform: scale(1.14);
   }
 }
+/* 今年还没到的日子：只留淡淡的格子，与「当天没有用量」区分开。 */
+.usage-cell[data-pending] {
+  opacity: 0.4;
+  pointer-events: none;
+}
 .usage-cell[data-level="1"],
 .usage-legend i[data-level="1"] {
   background: var(--usage-level-1);
@@ -373,6 +404,9 @@ html[lang="zh-CN"][data-theme="dark"] .function-usage {
   color: var(--usage-muted);
   font-size: 12px;
   line-height: 1.4;
+}
+.usage-legend-zone {
+  margin-right: auto;
 }
 .usage-legend-cells {
   display: flex;
